@@ -12,7 +12,9 @@
 
 *The signature on the loading screen: LOPEZ.*
 
-We do not show the whole loading screen: it is the portrait of a warrior in a suggestive pose, and anybody can see this site. `tools/imagenes.py` gets it from the tape.
+![the loading screen](imagenes/pantalla_de_carga.png)
+
+*The loading screen (0xA000 in `portada.asm`).*
 
 ## All of them
 

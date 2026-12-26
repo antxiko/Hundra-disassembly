@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Las imagenes de Hundra, dibujadas desde la cinta con tools/pintor.py. No hace falta la BIOS ni ejecutar nada.
 
-La pantalla de carga no se publica entera: solo la firma. `imagenes.py portada <fichero>` la dibuja para quien quiera verla.
+`imagenes.py portada <fichero>` dibuja solo la pantalla de carga.
 
 Uso: imagenes.py <carpeta>
 """
@@ -205,6 +205,7 @@ def dibuja():
     r["choques"] = clases(7, 19, 0)
     r["puerta_1_cerrada_y_abierta"] = en_fila([clases(6, 6, 0), clases(6, 6, 1)])
     r["puerta_2_cerrada_y_abierta"] = en_fila([clases(6, 30, 0), clases(6, 30, 2)])
+    r["pantalla_de_carga"] = P.imagen(P.portada(), 2)
     r["firma_lopez"] = P.imagen(P.portada()[144:192, 212:256], 6)
     return r
 

@@ -12,7 +12,9 @@
 
 *La firma de la pantalla de carga: LOPEZ.*
 
-La pantalla de carga entera no la enseñamos: es el retrato de una guerrera en una pose sugerente, y esta web la puede ver cualquiera. `tools/imagenes.py` la saca de la cinta.
+![la pantalla de carga](../imagenes/pantalla_de_carga.png)
+
+*La pantalla de carga (0xA000 de `portada.asm`).*
 
 ## Todos
 
