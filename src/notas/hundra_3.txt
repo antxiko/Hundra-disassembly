@@ -1,0 +1,144 @@
+; los datos del listado hundra
+:8ee9 8eef teclas 6 Las seis teclas, fila x 8 + bit: O, P, Q, espacio, 1 y 2. En orden: izquierda, derecha, salto, disparo, pausa y musica
+:8eef 8f7f nombres_teclas 16 Dos letras por tecla, fila a fila. Las que no son letras ni numeros van abreviadas: ME, menos; IG, igual; SH, SHIFT; CT, CTRL; GR, GRAPH; CA, CAPS; CO, CODE; ES, ESC; TA, TAB; ST, STOP; BS; SE, SELECT; RE, RETURN; SP, espacio; HO, HOME; IN, INS; DE, DEL; CL, CU, CD y CR, las flechas
+:8f7f 8f87 colores_sin_brillo 8 Los ocho colores del Spectrum sin brillo en colores del MSX: 1, 4, 6, 13, 12, 5, 10 y 14
+:8f87 8f8f colores_con_brillo 8 Y con brillo: 1, 4, 8, 13, 2, 7, 11 y 15
+:8f8f 8f9f copia_psg 16 La copia de los catorce registros del PSG de los efectos, y dos bytes mas
+:8f9f 8fa0 control 1 0, teclado; 1, mando
+:8fa0 8fa1 cuenta_menu 1 De 0 a 3: las franjas del menu, cada cuatro cuadros
+:8fa1 8fa2 cuenta_efectos 1 De 0 a 3: los efectos, cada cuatro cuadros
+:8fa2 8fa3 clase_pieza 1 La clase de la pieza que se esta pintando
+:8fa3 8fa9 listas_efectos w1 Por donde va el efecto de cada canal: A, B y C
+:8fa9 8faa silencio 1 Una lista de efecto vacia
+:8faa 8fad busca_ram_vars 1 La pagina, la ranura y la parte que se estan probando
+:8fad 8faf gancho_partida w1 Lo que suena en la partida: 0x9481, musica; 0x8939, efectos
+:8faf 8fb3 cancion_vars w1 Por donde va la cancion y su principio
+:8fb3 8fb5 ritmo_ruidos 1 El ritmo de los ruidos de 0x9502, que no se usan, y un byte mas
+:8fb5 8fb6 luz_mayusculas 1 La luz de mayusculas, que cambia con cada nota del canal A
+:8fb6 8fca hundra_vars 19 Hundra: +0 x, +1 y, +2 y +3 las de antes, +4 paso del salto, +5 en el aire, +6 mira a la derecha, +7 dibujo, +10 quieta, +11 dibujo de andar, +12 contador de vueltas, +13 vueltas cayendo a tope, +14 se ha dado el golpe, +15 vidas, +16 lo que cayo, +17 tirando, +18 dibujo del gesto
+:8fca 8fe8 envolventes 10 La copia de las tres envolventes de volumen, diez pasos cada una
+:8fe8 8fee casillas w1 La casilla del mapa, la anterior y la de antes
+:8fee 8ff1 energia 1 La energia, 0xE5 a 0x82; si hay dano; y el dano que falta por cobrar
+:8ff1 8ff3 casilla_cosas w1 La casilla en el mapa de enemigos y objetos
+:8ff3 8ffa estado 1 La x de la plataforma, su direccion, hay que tirar, racimos guardados, reliquias, vueltas desarmada y vueltas de invulnerable
+:8ffa 8ffc cogidos_fin w1 El final de la lista de abajo
+:8ffc 9038 cogidos 3 Los objetos cogidos: la direccion de su casilla y el byte que tenia. Sitio para veinte
+:9038 9056 relleno_9038 16 Treinta ceros. Nada en el listado apunta aqui
+:9056 9058 montada 1 Si va montada en la plataforma, y si hay que soltar el disparo
+:9058 9059 lineas_hundra 1 Lineas de Hundra que se dibujan: 40, menos cuando se hunde
+:9059 905d muneco_vars w1 Bytes del muneco (120 o 48) y direccion del bufer, para las rutinas de dibujar
+:905d 9081 canales 12 Los tres canales de la musica, doce bytes cada uno (ver 0x9403)
+:9081 90bd dibujos_izquierda w6 Los dibujos de Hundra mirando a la izquierda: 0-11 anda, 12 y 13 parada, 14-21 tira en el aire, 22-29 tira en el suelo
+:90bd 90f9 dibujos_derecha w6 Y mirando a la derecha. El primero es la copia de 0x8200, no el de 0x4000
+:90f9 9112 salto 12 Lo que se suma a la y en cada vuelta del salto: de -6 a 6. Lo usan tambien los peces y los objetos que caen
+:9112 912d txt_fracaso 27 "HAS FRACASADO EN TU MISION"
+:912d 9138 txt_muerto 11 "HAS MUERTO"
+:9138 9239 txt_final 1,32 El letrero del final, ocho renglones de 32, los dos ultimos en blanco: "Has conseguido acabar con e-xito la prueba a la que fuiste sometida. Tus palabras,por tanto,son consideradas verdaderas. Jorund,rey de los Vikingos es ahora libre."
+:9239 9272 enemigos 19 Los tres enemigos, 19 bytes cada uno (ver 0xA604)
+:9272 92c2 enemigos_izquierda w4 Los dibujos de los diez tipos mirando a la izquierda, cuatro por tipo: corridos 0, 2, 4 y 6 pixeles
+:92c2 9312 enemigos_derecha w4 Y mirando a la derecha
+:9312 9326 rutinas_enemigos w1 La rutina de cada tipo
+:9326 9332 dibujos_revienta w6 Los seis pasos de reventar
+:9332 933e dibujos_aparece w6 Los seis pasos de aparecer
+:933e 9346 dibujos_arma w4 Cuatro direcciones que 0xAD8C apunta y nadie lee: caen en medio de los dibujos de los enemigos
+:9346 935c armas 11 Las dos armas que vuelan, once bytes cada una (ver 0x9D32)
+:935c 937c onda 16 La onda de los que van y vienen, 32 pasos
+:937c 938c rutinas_objetos w1 La rutina de cada objeto
+:938c 9395 escudo_1 3 Los atributos de la calavera del panel mientras se es invulnerable, 3 x 3
+:9395 939e escudo_2 3 Y los normales; en las vueltas pares se ponen estos
+:939e 93a7 reliquia_encendida 3 Los atributos de una reliquia cogida, 3 x 3
+:93a7 93b0 reliquia_apagada 3 Y de una que falta: azul sobre negro
+:93b0 93b8 txt_pulsa 32 " Pulsa "
+:93b8 93be txt_stop 32 "STOP "
+:93be 93c4 txt_shift 32 "SHIFT"
+:93c4 93d5 txt_continuar 32 " para continuar "
+:93d5 93e6 txt_abortar 32 " para abortar   "
+:93e6 9403 txt_blanco 32 28 espacios
+:9dde 9ddf resto_9dde 1 Un cero entre dos rutinas
+:ada8 add4 resto_ada8 16 Codigo de otra cosa: 0x162A y 0x1735 no son nada en este juego. Nadie llega aqui
+:add4 ae14 cancion w4 La cancion, siete pasos: canal A, B, C y envolventes. 0xFFFF, vuelta a empezar
+:ae14 ae2a relleno_ae14 16 Ceros
+:ae2a ae48 envolventes_origen 10 Las tres envolventes de volumen: canales A, B y C
+:ae48 aed5 notas_a1 3 Canal A, pasos 1 y 3: duracion en cuadros y periodo
+:aed5 aede notas_a2 3 Canal A, pasos 2 y 4
+:aede b0eb notas_a3 3 Canal A, pasos 5 y 6
+:b0eb b0fa notas_a4 3 Canal A, paso 7: silencio
+:b0fa b187 notas_b1 3 Canal B, pasos 1 y 3: la misma melodia dos octavas mas abajo
+:b187 b190 notas_b2 3 Canal B, pasos 2 y 4
+:b190 b39d notas_b3 3 Canal B, pasos 5 y 6
+:b39d b3ac notas_b4 3 Canal B, paso 7: silencio
+:b3ac b430 notas_c1 3 Canal C, pasos 1 y 3: el bajo
+:b430 b442 notas_c2 3 Canal C, paso 2
+:b442 b454 notas_c3 3 Canal C, paso 4
+:b454 b5aa notas_c4 3 Canal C, pasos 5 y 6
+:b5aa b5be notas_c5 1,3 Canal C, paso 7: la cancion apunta al 0xFF que cierra lo de antes, que se lee como una nota muda de 255 cuadros. El paso lo acaba el canal A
+:b5be b697 dib_rotulo 8 El rotulo HUNDRA del menu, 8 x 3 casillas: por fila, una linea de dibujo, los ocho atributos y las otras siete lineas. Y un byte de mas
+:b697 b803 dib_vidas 3 Los numeros de las vidas, del 0 al 4: 3 x 24, por lineas, y un byte de mas entre uno y otro
+:b803 bb03 letras 8 El tipo de letra: 96 letras de ocho bytes, del codigo 32 al 127. El 33 es la flecha del menu y el 127, el signo de copyright
+:bb03 bcc7 pieza_00_copa 2,10 Pieza 0, la copa del arbol: 10 x 5 casillas. Lineas y columnas, y luego el dibujo con los atributos detras de la primera linea de cada fila de casillas
+:bcc7 bd50 pieza_01_tronco 2,3 Pieza 1, el tronco del arbol: 3 x 5 casillas
+:bd50 be2a pieza_02_raices 2,8 Pieza 2, las raices del arbol, con rocas: 8 x 3 casillas
+:be2a be74 pieza_03_hierba 2,4 Pieza 3, la tierra con hierba: 4 x 2 casillas
+:be74 beac pieza_04_estalactitas 2,3 Pieza 4, el techo de roca: 3 x 2 casillas
+:bece bf72 pieza_05_pilar 2,3 Pieza 5, la columna de piedra: 3 x 6 casillas
+:bf72 c028 pieza_06_esqueleto 2,10 Pieza 6, el esqueleto tumbado: 10 x 2 casillas
+:c028 c04e pieza_07_matas 2,4 Pieza 7, un poco de hierba: 4 x 1 casillas
+:c04e c086 pieza_08_nube_1 2,3 Pieza 8, nube: 3 x 2 casillas
+:c086 c0f4 pieza_09_nube_2 2,4 Pieza 9, nube: 4 x 3 casillas
+:c0f4 c162 pieza_10_nube_3 2,4 Pieza 10, nube: 4 x 3 casillas
+:c162 c1d0 pieza_11_nube_4 2,4 Pieza 11, nube: 4 x 3 casillas
+:c1d0 c23e pieza_12_nube_5 2,4 Pieza 12, nube: 4 x 3 casillas
+:c23e c29a pieza_13_nube_6 2,5 Pieza 13, nube: 5 x 2 casillas
+:c29a c308 pieza_14_nube_7 2,4 Pieza 14, nube: 4 x 3 casillas
+:c308 c376 pieza_15_nube_8 2,6 Pieza 15, nube: 6 x 2 casillas
+:c376 c39c pieza_16_agua 2,4 Pieza 16, el agua: 4 x 1 casillas
+:c39c c3c2 pieza_17_tablas 2,2 Pieza 17, las tablas del puente: 2 x 2 casillas
+:c3c2 c3e8 pieza_18_poste 2,1 Pieza 18, el poste del puente: 1 x 4 casillas
+:c3e8 c40e pieza_19_cuerda 2,4 Pieza 19, la cuerda del puente: 4 x 1 casillas
+:c40e c47c pieza_20_tablas_caidas 2,4 Pieza 20, el puente roto: 4 x 3 casillas
+:c47c c505 pieza_21_lena 2,5 Pieza 21, los maderos que asoman del agua: 5 x 3 casillas
+:c505 c52b pieza_22_ladrillos 2,2 Pieza 22, los ladrillos del castillo: 2 x 2 casillas
+:c52b c53f pieza_23_violeta 2,2 Pieza 23, una losa violeta: no la pone ninguna habitacion: 2 x 1 casillas
+:c53f c565 pieza_24_roca_vertical 2,1 Pieza 24, la pared de roca: 1 x 4 casillas
+:c565 c59d pieza_25_roca_repisa 2,3 Pieza 25, la repisa de roca: 3 x 2 casillas
+:c59d c5c3 pieza_26_roca_suelo 2,4 Pieza 26, el suelo de roca: 4 x 1 casillas
+:c5c3 c60d pieza_27_roca_cuna 2,4 Pieza 27, la cuna de roca: 4 x 2 casillas
+:c60d c657 pieza_28_capitel 2,4 Pieza 28, el capitel de la columna: 4 x 2 casillas
+:c657 c6a1 pieza_29_basa 2,4 Pieza 29, la basa de la columna: 4 x 2 casillas
+:c6a1 c6c7 pieza_30_fuste 2,2 Pieza 30, el fuste de la columna: 2 x 2 casillas
+:c6c7 c6ed pieza_31_suelo_castillo 2,4 Pieza 31, el suelo del castillo: 4 x 1 casillas
+:c6ed c7c7 pieza_32_trono 2,3 Pieza 32, el trono: 3 x 8 casillas
+:c7c7 c811 pieza_33_arena 2,4 Pieza 33, la arena: 4 x 2 casillas
+:c811 c8eb pieza_34_cabeza 2,3 Pieza 34, la cabeza de piedra: 3 x 8 casillas
+:c8eb caa6 pieza_35_palmera 2,7 Pieza 35, las hojas de la palmera: 7 x 7 casillas
+:caa6 cacc pieza_36_palmera_tronco 2,1 Pieza 36, el tronco de la palmera: 1 x 4 casillas
+:cacc cb55 pieza_37_mesa_pata 2,3 Pieza 37, la mesa, un extremo: 3 x 5 casillas
+:cb55 cb7b pieza_38_mesa_centro 2,1 Pieza 38, la mesa, el centro: 1 x 4 casillas
+:cb7b cce5 pieza_39_barco_proa 2,5 Pieza 39, la proa del barco: 5 x 8 casillas
+:cce5 ce22 pieza_40_barco_casco 2,7 Pieza 40, el casco del barco: 7 x 5 casillas
+:ce22 ce90 pieza_41_roca_grande 2,4 Pieza 41, una roca: 4 x 3 casillas
+:ce90 cefe pieza_42_antorcha 2,3 Pieza 42, la antorcha: 3 x 4 casillas
+:cefe cf6c pieza_43_ladrillos_fondo 2,4 Pieza 43, los ladrillos del fondo: 4 x 3 casillas
+:cf6c cfa4 pieza_44_ladrillos_repisa 2,3 Pieza 44, la repisa de ladrillo: 3 x 2 casillas
+:cfa4 cfdc pieza_45_roca_media 2,3 Pieza 45, una roca: 3 x 2 casillas
+:cfdc cff0 pieza_46_piedra 2,2 Pieza 46, una piedra pequena: 2 x 1 casillas
+:cff0 d004 pieza_47_piedras 2,2 Pieza 47, piedras: 2 x 1 casillas
+:d004 d102 pieza_48_puerta 2,4 Pieza 48, el arco de la puerta: 4 x 7 casillas
+:d102 d155 pieza_49_telarana 2,3 Pieza 49, la telarana: 3 x 3 casillas
+:d155 d19f pieza_50_huesos 2,2 Pieza 50, medio esqueleto: 2 x 4 casillas
+:d19f d1c5 pieza_51_arena_canto 2,4 Pieza 51, el canto de la arena: 4 x 1 casillas
+:d1c5 d221 pieza_52_estalactitas_2 2,5 Pieza 52, el techo de roca, otro trozo: 5 x 2 casillas
+:d221 d27d pieza_53_estalactitas_3 2,5 Pieza 53, el techo de roca, otro trozo: 5 x 2 casillas
+:d27d d321 pieza_54_atado 2,3 Pieza 54, la figura del arbol, junto al tronco: 3 x 6 casillas
+:d321 d354 ef_hundirse 2 Efecto de hundirse (0xA090): volumen, tono y periodo en dos bytes por paso
+:d354 d36d ef_aparece 2 Efecto de salir un enemigo nuevo (0xAC89)
+:d36d d38e ef_golpe 2 Efecto de caer de muy alto (0xA377)
+:d38e d3a5 ef_tirar 2 Efecto de tirar el arma (0x972A y 0x97D0)
+:d3a5 d3af ef_resto 2 El final de otra lista, con su 0xFF: nadie la toca
+:d3af d3d6 ef_revienta 2 Efecto de reventar un enemigo (0xA583)
+:d3d6 d415 ef_coger 2 Efecto de coger un objeto (0xAC38) y del final (0xA32F)
+:d415 d418 ef_pisoton 2 El pisoton (0x99D4): un solo paso
+:d418 dc18 panel_dibujo 32 El panel de abajo: 256 casillas de ocho bytes. En la partida esta memoria es de los fondos de los munecos (0xD6B4-0xD7BB), el dibujo de Hundra (0xD8C4), las tablas de lineas (0xD9B4 y 0xDB1A) y el mapa de clases (0xDB40); al salir se vuelve a leer del VDP
+:dc18 dd18 panel_color 32 Los colores del panel, uno por casilla
+:dd18 de0a dib_hundra_otra_vez 1,3 El mismo dibujo de 0x4000. 0x95D9 lo copia a 0x8200
+:beac bece resto_beac 17 34 bytes entre dos piezas. Ninguna direccion de la tabla cae aqui y la pieza de antes acaba justo delante

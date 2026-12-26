@@ -1,0 +1,384 @@
+# Generado por tools/notas.py a partir de src/notas/pagina1*.txt
+B 0x4000 ===== LOS DIBUJOS Y LAS HABITACIONES =====
+B 0x4000 El fichero h3 de la cinta. Se carga en 0x8CA0 y monta1 (h4) lo baja aqui, a la RAM que haya en la pagina 1.
+D 0x4000 0x40f2 hundra_00 Hundra 0, a la derecha. Este no se usa: la prueba de RAM le pisa los 16 primeros bytes, y el juego usa la copia de 0x8200. 0x28, 3 x 40 bytes de dibujo, 0x28 y 3 x 40 de mascara
+F 0x4000 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x40f2 0x41e4 hundra_01 Hundra 1, a la derecha: dibujos 2, 3 de la tabla
+F 0x40f2 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x41e4 0x42d6 hundra_02 Hundra 2, a la derecha: dibujos 4, 5 de la tabla
+F 0x41e4 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x42d6 0x43c8 hundra_03 Hundra 3, a la derecha: dibujos 6, 7 de la tabla
+F 0x42d6 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x43c8 0x44ba hundra_04 Hundra 4, a la derecha: dibujos 8, 9 de la tabla
+F 0x43c8 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x44ba 0x45ac hundra_05 Hundra 5, a la derecha: dibujos 10, 11 de la tabla
+F 0x44ba 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x45ac 0x469e hundra_06 Hundra 6, a la derecha: dibujos 12 de la tabla
+F 0x45ac 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x469e 0x4790 hundra_07 Hundra 7, a la derecha: dibujos 13 de la tabla
+F 0x469e 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4790 0x4882 hundra_08 Hundra 8, a la izquierda: dibujos 0, 1 de la tabla
+F 0x4790 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4882 0x4974 hundra_09 Hundra 9, a la izquierda: dibujos 2, 3 de la tabla
+F 0x4882 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4974 0x4a66 hundra_10 Hundra 10, a la izquierda: dibujos 4, 5 de la tabla
+F 0x4974 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4a66 0x4b58 hundra_11 Hundra 11, a la izquierda: dibujos 6, 7 de la tabla
+F 0x4a66 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4b58 0x4c4a hundra_12 Hundra 12, a la izquierda: dibujos 8, 9 de la tabla
+F 0x4b58 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4c4a 0x4d3c hundra_13 Hundra 13, a la izquierda: dibujos 10, 11 de la tabla
+F 0x4c4a 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4d3c 0x4e2e hundra_14 Hundra 14, a la izquierda: dibujos 12 de la tabla
+F 0x4d3c 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4e2e 0x4f20 hundra_15 Hundra 15, a la izquierda: dibujos 13 de la tabla
+F 0x4e2e 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4f20 0x5012 hundra_16 Hundra 16, a la derecha: dibujos 14, 15, 16, 17 de la tabla
+F 0x4f20 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5012 0x5104 hundra_17 Hundra 17, a la derecha: dibujos 18, 19, 20, 21 de la tabla
+F 0x5012 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5104 0x51f6 hundra_18 Hundra 18, a la izquierda: dibujos 18, 19, 20, 21 de la tabla
+F 0x5104 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x51f6 0x52e8 hundra_19 Hundra 19, a la izquierda: dibujos 14, 15, 16, 17 de la tabla
+F 0x51f6 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x52e8 0x53da hundra_20 Hundra 20, a la derecha: dibujos 22, 23, 24, 25 de la tabla
+F 0x52e8 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x53da 0x54cc hundra_21 Hundra 21, a la derecha: dibujos 26, 27, 28, 29 de la tabla
+F 0x53da 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x54cc 0x55be hundra_22 Hundra 22, a la izquierda: dibujos 22, 23, 24, 25 de la tabla
+F 0x54cc 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x55be 0x56b0 hundra_23 Hundra 23, a la izquierda: dibujos 26, 27, 28, 29 de la tabla
+F 0x55be 1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x56b0 0x5710 enemigo_00 tipo 0 a la izquierda, tipo 0 a la derecha. 3 x 16: mascara y dibujo, byte a byte
+F 0x56b0 6
+D 0x5710 0x5770 enemigo_01 tipo 0 a la izquierda, tipo 0 a la derecha
+F 0x5710 6
+D 0x5770 0x57d0 enemigo_02 tipo 1 a la izquierda
+F 0x5770 6
+D 0x57d0 0x5830 enemigo_03 tipo 1 a la izquierda
+F 0x57d0 6
+D 0x5830 0x5890 enemigo_04 tipo 1 a la izquierda
+F 0x5830 6
+D 0x5890 0x58f0 enemigo_05 tipo 1 a la izquierda
+F 0x5890 6
+D 0x58f0 0x5950 enemigo_06 tipo 1 a la derecha
+F 0x58f0 6
+D 0x5950 0x59b0 enemigo_07 tipo 1 a la derecha
+F 0x5950 6
+D 0x59b0 0x5a10 enemigo_08 tipo 1 a la derecha
+F 0x59b0 6
+D 0x5a10 0x5a70 enemigo_09 tipo 1 a la derecha
+F 0x5a10 6
+D 0x5a70 0x5ad0 enemigo_10 tipo 2 a la izquierda, tipo 2 a la derecha
+F 0x5a70 6
+D 0x5ad0 0x5b30 enemigo_11 tipo 2 a la izquierda, tipo 2 a la derecha
+F 0x5ad0 6
+D 0x5b30 0x5b90 enemigo_12 tipo 2 a la izquierda, tipo 2 a la derecha
+F 0x5b30 6
+D 0x5b90 0x5bf0 enemigo_13 tipo 2 a la izquierda, tipo 2 a la derecha
+F 0x5b90 6
+D 0x5bf0 0x5c50 enemigo_14 tipo 3 a la izquierda
+F 0x5bf0 6
+D 0x5c50 0x5cb0 enemigo_15 tipo 3 a la izquierda
+F 0x5c50 6
+D 0x5cb0 0x5d10 enemigo_16 tipo 3 a la izquierda
+F 0x5cb0 6
+D 0x5d10 0x5d70 enemigo_17 tipo 3 a la izquierda
+F 0x5d10 6
+D 0x5d70 0x5dd0 enemigo_18 tipo 3 a la derecha
+F 0x5d70 6
+D 0x5dd0 0x5e30 enemigo_19 tipo 3 a la derecha
+F 0x5dd0 6
+D 0x5e30 0x5e90 enemigo_20 tipo 3 a la derecha
+F 0x5e30 6
+D 0x5e90 0x5ef0 enemigo_21 tipo 3 a la derecha
+F 0x5e90 6
+D 0x5ef0 0x5f50 enemigo_22 tipo 4 a la izquierda, tipo 4 a la derecha
+F 0x5ef0 6
+D 0x5f50 0x5fb0 enemigo_23 tipo 4 a la izquierda, tipo 4 a la derecha
+F 0x5f50 6
+D 0x5fb0 0x6010 enemigo_24 tipo 4 a la izquierda, tipo 4 a la derecha
+F 0x5fb0 6
+D 0x6010 0x6070 enemigo_25 tipo 4 a la izquierda, tipo 4 a la derecha
+F 0x6010 6
+D 0x6070 0x60d0 enemigo_26 tipo 5 a la izquierda
+F 0x6070 6
+D 0x60d0 0x6130 enemigo_27 tipo 5 a la izquierda
+F 0x60d0 6
+D 0x6130 0x6190 enemigo_28 tipo 5 a la izquierda
+F 0x6130 6
+D 0x6190 0x61f0 enemigo_29 tipo 5 a la izquierda
+F 0x6190 6
+D 0x61f0 0x6250 enemigo_30 tipo 5 a la derecha
+F 0x61f0 6
+D 0x6250 0x62b0 enemigo_31 tipo 5 a la derecha
+F 0x6250 6
+D 0x62b0 0x6310 enemigo_32 tipo 5 a la derecha
+F 0x62b0 6
+D 0x6310 0x6370 enemigo_33 tipo 5 a la derecha
+F 0x6310 6
+D 0x6370 0x63d0 enemigo_34 tipo 6 a la izquierda, tipo 6 a la derecha
+F 0x6370 6
+D 0x63d0 0x6430 enemigo_35 tipo 6 a la izquierda, tipo 6 a la derecha
+F 0x63d0 6
+D 0x6430 0x6490 enemigo_36 tipo 6 a la izquierda, tipo 6 a la derecha
+F 0x6430 6
+D 0x6490 0x64f0 enemigo_37 tipo 6 a la izquierda, tipo 6 a la derecha
+F 0x6490 6
+D 0x64f0 0x6550 enemigo_38 tipo 7 a la izquierda
+F 0x64f0 6
+D 0x6550 0x65b0 enemigo_39 tipo 7 a la izquierda
+F 0x6550 6
+D 0x65b0 0x6610 enemigo_40 tipo 7 a la izquierda
+F 0x65b0 6
+D 0x6610 0x6670 enemigo_41 tipo 7 a la izquierda
+F 0x6610 6
+D 0x6670 0x66d0 enemigo_42 tipo 7 a la derecha
+F 0x6670 6
+D 0x66d0 0x6730 enemigo_43 tipo 7 a la derecha
+F 0x66d0 6
+D 0x6730 0x6790 enemigo_44 tipo 7 a la derecha
+F 0x6730 6
+D 0x6790 0x67f0 enemigo_45 tipo 7 a la derecha
+F 0x6790 6
+D 0x67f0 0x6850 enemigo_46 tipo 8 a la izquierda
+F 0x67f0 6
+D 0x6850 0x68b0 enemigo_47 tipo 8 a la izquierda
+F 0x6850 6
+D 0x68b0 0x6910 enemigo_48 tipo 8 a la izquierda
+F 0x68b0 6
+D 0x6910 0x6970 enemigo_49 tipo 8 a la izquierda
+F 0x6910 6
+D 0x6970 0x69d0 enemigo_50 tipo 8 a la derecha
+F 0x6970 6
+D 0x69d0 0x6a30 enemigo_51 tipo 8 a la derecha
+F 0x69d0 6
+D 0x6a30 0x6a90 enemigo_52 tipo 8 a la derecha
+F 0x6a30 6
+D 0x6a90 0x6af0 enemigo_53 tipo 8 a la derecha
+F 0x6a90 6
+D 0x6af0 0x6b50 enemigo_54 tipo 9 a la izquierda
+F 0x6af0 6
+D 0x6b50 0x6bb0 enemigo_55 tipo 9 a la izquierda
+F 0x6b50 6
+D 0x6bb0 0x6c10 enemigo_56 tipo 9 a la izquierda
+F 0x6bb0 6
+D 0x6c10 0x6c70 enemigo_57 tipo 9 a la izquierda
+F 0x6c10 6
+D 0x6c70 0x6cd0 enemigo_58 tipo 9 a la derecha
+F 0x6c70 6
+D 0x6cd0 0x6d30 enemigo_59 tipo 9 a la derecha
+F 0x6cd0 6
+D 0x6d30 0x6d90 enemigo_60 tipo 9 a la derecha
+F 0x6d30 6
+D 0x6d90 0x6df0 enemigo_61 tipo 9 a la derecha
+F 0x6d90 6
+D 0x6df0 0x6e50 enemigo_62 revienta 0
+F 0x6df0 6
+D 0x6e50 0x6eb0 enemigo_63 revienta 1
+F 0x6e50 6
+D 0x6eb0 0x6f10 enemigo_64 revienta 2
+F 0x6eb0 6
+D 0x6f10 0x6f70 enemigo_65 revienta 3, aparece 2
+F 0x6f10 6
+D 0x6f70 0x6fd0 enemigo_66 revienta 4, aparece 1, aparece 3, aparece 5
+F 0x6f70 6
+D 0x6fd0 0x7030 enemigo_67 revienta 5, aparece 0, aparece 4
+F 0x6fd0 6
+D 0x7030 0x7050 dib_arma El arma que tira Hundra: cuatro sprites de 8 x 8
+F 0x7030 8
+D 0x7050 0x70b0 objeto_0 Objeto 0: la calavera
+F 0x7050 6
+D 0x70b0 0x7110 objeto_1 Objeto 1: el corazon con alas
+F 0x70b0 6
+D 0x7110 0x7170 objeto_2 Objeto 2: el hacha
+F 0x7110 6
+D 0x7170 0x71d0 objeto_3 Objeto 3: el racimo
+F 0x7170 6
+D 0x71d0 0x7230 objeto_4 Objeto 4: la segunda llave
+F 0x71d0 6
+D 0x7230 0x7290 objeto_5 Objeto 5: la primera llave
+F 0x7230 6
+D 0x7290 0x72f0 objeto_6 Objeto 6: la reliquia
+F 0x7290 6
+D 0x72f0 0x7350 objeto_7 Objeto 7: el corazon roto
+F 0x72f0 6
+D 0x7350 0x7375 hab_6_0 Habitacion 6,0 (fila, columna). Tres bytes por pieza y un 0xFF
+F 0x7350 3
+D 0x7375 0x7391 hab_6_1 Habitacion 6,1
+F 0x7375 3
+D 0x7391 0x73bc hab_6_2 Habitacion 6,2
+F 0x7391 3
+D 0x73bc 0x73e4 hab_5_2 Habitacion 5,2
+F 0x73bc 3
+D 0x73e4 0x740c hab_4_2 Habitacion 4,2
+F 0x73e4 3
+D 0x740c 0x741c hab_3_2 Habitacion 3,2
+F 0x740c 3
+D 0x741c 0x7432 hab_3_3 Habitacion 3,3
+F 0x741c 3
+D 0x7432 0x744e hab_3_4 Habitacion 3,4
+F 0x7432 3
+D 0x744e 0x746a hab_3_5 Habitacion 3,5
+F 0x744e 3
+D 0x746a 0x74a4 hab_4_5 Habitacion 4,5
+F 0x746a 3
+D 0x74a4 0x74c6 hab_5_5 Habitacion 5,5
+F 0x74a4 3
+D 0x74c6 0x74e2 hab_6_4 Habitacion 6,4
+F 0x74c6 3
+D 0x74e2 0x74fb hab_6_5 Habitacion 6,5
+F 0x74e2 3
+D 0x74fb 0x7505 hab_5_6 Habitacion 5,6
+F 0x74fb 3
+D 0x7505 0x754b hab_6_6 Habitacion 6,6
+F 0x7505 3
+D 0x754b 0x7567 hab_7_6 Habitacion 7,6
+F 0x754b 3
+D 0x7567 0x7577 hab_7_5 Habitacion 7,5
+F 0x7567 3
+D 0x7577 0x7581 hab_7_4 Habitacion 7,4
+F 0x7577 3
+D 0x7581 0x7594 hab_7_3 Habitacion 7,3
+F 0x7581 3
+D 0x7594 0x75b0 hab_5_3 Habitacion 5,3
+F 0x7594 3
+D 0x75b0 0x75cf hab_4_3 Habitacion 4,3
+F 0x75b0 3
+D 0x75cf 0x75f1 resto_75cf Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x75cf 3
+D 0x75f1 0x7604 hab_4_4 Habitacion 4,4
+F 0x75f1 3
+D 0x7604 0x7605 resto_7604 Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x7604 3
+D 0x7605 0x762a hab_5_4 Habitacion 5,4
+F 0x7605 3
+D 0x762a 0x7633 resto_762a Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x762a 3
+D 0x7633 0x764f hab_6_7 Habitacion 6,7
+F 0x7633 3
+D 0x764f 0x7665 hab_6_8 Habitacion 6,8
+F 0x764f 3
+D 0x7665 0x7675 hab_6_9 Habitacion 6,9
+F 0x7665 3
+D 0x7675 0x768b hab_6_10 Habitacion 6,10
+F 0x7675 3
+D 0x768b 0x76a1 hab_6_11 Habitacion 6,11
+F 0x768b 3
+D 0x76a1 0x76c0 hab_6_12 Habitacion 6,12
+F 0x76a1 3
+D 0x76c0 0x76e2 hab_6_3 Habitacion 6,3
+F 0x76c0 3
+D 0x76e2 0x770d hab_6_13 Habitacion 6,13
+F 0x76e2 3
+D 0x770d 0x772f hab_6_14 Habitacion 6,14
+F 0x770d 3
+D 0x772f 0x7732 resto_772f Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x772f 3
+D 0x7732 0x775a hab_6_15 Habitacion 6,15
+F 0x7732 3
+D 0x775a 0x7785 hab_6_16 Habitacion 6,16
+F 0x775a 3
+D 0x7785 0x778b resto_7785 Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x7785 3
+D 0x778b 0x77b3 hab_6_17 Habitacion 6,17
+F 0x778b 3
+D 0x77b3 0x77c6 hab_7_14 Habitacion de las casillas 7,14 7,17
+F 0x77b3 3
+D 0x77c6 0x77d6 hab_7_15 Habitacion 7,15
+F 0x77c6 3
+D 0x77d6 0x77e6 hab_7_16 Habitacion 7,16
+F 0x77d6 3
+D 0x77e6 0x780e hab_6_18 Habitacion 6,18
+F 0x77e6 3
+D 0x780e 0x7830 hab_6_19 Habitacion 6,19
+F 0x780e 3
+D 0x7830 0x7861 hab_7_19 Habitacion 7,19
+F 0x7830 3
+D 0x7861 0x787d hab_7_18 Habitacion 7,18
+F 0x7861 3
+D 0x787d 0x7890 hab_7_13 Habitacion 7,13
+F 0x787d 3
+D 0x7890 0x78af hab_7_12 Habitacion 7,12
+F 0x7890 3
+D 0x78af 0x78dd hab_6_20 Habitacion 6,20
+F 0x78af 3
+D 0x78dd 0x78fc hab_6_21 Habitacion 6,21
+F 0x78dd 3
+D 0x78fc 0x7915 hab_6_22 Habitacion 6,22
+F 0x78fc 3
+D 0x7915 0x7922 hab_7_22 Habitacion 7,22
+F 0x7915 3
+D 0x7922 0x794a hab_6_23 Habitacion 6,23
+F 0x7922 3
+D 0x794a 0x794d resto_794a Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x794a 3
+D 0x794d 0x7975 hab_5_23 Habitacion 5,23
+F 0x794d 3
+D 0x7975 0x797b resto_7975 Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x7975 3
+D 0x797b 0x7997 hab_5_22 Habitacion 5,22
+F 0x797b 3
+D 0x7997 0x79bf hab_5_21 Habitacion 5,21
+F 0x7997 3
+D 0x79bf 0x79ff hab_4_21 Habitacion 4,21
+F 0x79bf 3
+D 0x79ff 0x7a15 hab_0_20 Habitacion de las casillas 0,20 0,24 1,21 1,25 2,20 2,24 3,21 3,25 4,20 4,24 4,26 5,1 5,8 5,10 5,12 5,14 5,16 5,18 5,20 5,25
+F 0x79ff 3
+D 0x7a15 0x7a28 hab_0_21 Habitacion de las casillas 0,21 0,25 1,20 1,24 2,21 2,25 3,20 3,24 3,26 4,1 4,25 5,7 5,9 5,11 5,13 5,15 5,17 5,19 5,24 5,26
+F 0x7a15 3
+D 0x7a28 0x7a47 hab_4_23 Habitacion 4,23
+F 0x7a28 3
+D 0x7a47 0x7a4a resto_7a47 Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x7a47 3
+D 0x7a4a 0x7a72 hab_4_22 Habitacion 4,22
+F 0x7a4a 3
+D 0x7a72 0x7a91 hab_3_23 Habitacion 3,23
+F 0x7a72 3
+D 0x7a91 0x7ab0 hab_2_23 Habitacion 2,23
+F 0x7a91 3
+D 0x7ab0 0x7ad5 hab_1_23 Habitacion 1,23
+F 0x7ab0 3
+D 0x7ad5 0x7b03 hab_1_22 Habitacion 1,22
+F 0x7ad5 3
+D 0x7b03 0x7b34 hab_0_22 Habitacion 0,22
+F 0x7b03 3
+D 0x7b34 0x7b62 hab_0_23 Habitacion 0,23
+F 0x7b34 3
+D 0x7b62 0x7b7e hab_2_22 Habitacion 2,22
+F 0x7b62 3
+D 0x7b7e 0x7ba0 hab_3_22 Habitacion 3,22
+F 0x7b7e 3
+D 0x7ba0 0x7bbf hab_6_24 Habitacion 6,24
+F 0x7ba0 3
+D 0x7bbf 0x7bfc hab_6_25 Habitacion 6,25
+F 0x7bbf 3
+D 0x7bfc 0x7c15 hab_6_26 Habitacion 6,26
+F 0x7bfc 3
+D 0x7c15 0x7c31 hab_6_27 Habitacion 6,27
+F 0x7c15 3
+D 0x7c31 0x7c37 resto_7c31 Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x7c31 3
+D 0x7c37 0x7c5f hab_6_28 Habitacion 6,28
+F 0x7c37 3
+D 0x7c5f 0x7c84 hab_6_29 Habitacion 6,29
+F 0x7c5f 3
+D 0x7c84 0x7caf hab_6_30 Habitacion 6,30
+F 0x7c84 3
+D 0x7caf 0x7cd4 hab_7_30 Habitacion 7,30
+F 0x7caf 3
+D 0x7cd4 0x7ce1 hab_7_29 Habitacion 7,29
+F 0x7cd4 3
+D 0x7ce1 0x7d06 hab_7_28 Habitacion 7,28
+F 0x7ce1 3
+D 0x7d06 0x7d2e hab_6_31 Habitacion 6,31
+F 0x7d06 3
+D 0x7d2e 0x7d68 hab_6_32 Habitacion 6,32
+F 0x7d2e 3
+D 0x7d68 0x7d74 resto_7d68 Piezas detras del 0xFF de la habitacion de antes: ya no se pintan
+F 0x7d68 3
+D 0x7d74 0x7d90 hab_6_33 Habitacion 6,33
+F 0x7d74 3
+D 0x7d90 0x7db2 relleno_7d90 Ceros. En marcha, desde 0x7DB2, los trozos de pantalla que van al VDP
+F 0x7d90 16
+B 0x7350 ===== LAS HABITACIONES =====

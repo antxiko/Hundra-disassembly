@@ -1,0 +1,48 @@
+=9f42 portada Arranque del fichero h0: la pantalla de carga
+#9f42 ===== LA PANTALLA DE CARGA =====
+#9f42 El fichero h0 de la cinta: el dibujo, por casillas y ya en el orden del VDP, y un atributo de Spectrum por casilla.
+9f45 el puerto de registros del VDP
+9f47 pantalla apagada, 16 K, interrupcion encendida, sprites de 16 x 16
+9f4f la direccion 0 de la VRAM, para escribir
+9f59 los otros registros guardan la direccion del puerto
+9f5d 6144 bytes
+=9f60 portada_dibujo
+9f6b 0x2000, los colores
+9f72 768 casillas
+=9f74 portada_casilla
+9f78 el mismo color en las ocho lineas
+=9f7a portada_linea
+9f88 0x1800, los nombres: cada casilla, su numero
+=9f92 portada_nombre
+9fa0 pantalla encendida
+9fa8 registro 7: borde amarillo oscuro
+=9fb2 color_msx Cambia un atributo de Spectrum por el byte de color del VDP: la misma rutina que lleva el juego en 0x88F9
+9fb5 la tinta
+9fba con brillo o sin el
+=9fc5 color_sin_brillo
+=9fc8 color_tinta
+9fca a los cuatro bits altos
+9fd3 el papel
+=9fe7 papel_sin_brillo
+=9fea color_junta
+:9ff0 9ff8 colores_sin_brillo 8 Los ocho colores del Spectrum sin brillo: 1, 4, 6, 13, 12, 7, 10 y 14
+:9ff8 a000 colores_con_brillo 8 Y con brillo: 1, 4, 8, 13, 2, 7, 11 y 15
+:a000 b800 dibujo 8 El dibujo, 768 casillas de ocho bytes, por filas
+:b800 bb00 atributos 32 Los atributos, uno por casilla. En la esquina de abajo a la derecha, la firma "LOPEZ" y un paisaje pequeno
+9f42 espera al barrido
+9f56 lo que hara falta al final: la direccion baja, cero
+9f5a el dibujo, detras de las tablas
+9f65 quedan?
+9f6d 0x2000
+9f75 D = el color
+9f82 quedan?
+9f8a la tabla de nombres
+9f91 el primer nombre, cero
+9f96 quedan?
+9f9c espera al barrido para ensenarla de golpe
+9fb7 el color de la tinta
+9fc9 D = el color
+9fd2 otra vez el atributo
+9fdc con brillo o sin el
+9feb el color del papel
+9fec tinta arriba y papel abajo

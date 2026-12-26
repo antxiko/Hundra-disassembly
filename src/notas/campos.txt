@@ -1,0 +1,190 @@
+; que es cada campo de IX e IY y cada variable, por tramos del listado de hundra
+var 8383 de0a
+8fee la energia
+8ff0 el dano que queda por cobrar
+8fef hay dano
+8ff1 la casilla del mapa de enemigos y objetos
+8fe8 la casilla del mapa
+8fea la casilla anterior
+8fec la de antes de esa
+8ff3 la x de la plataforma
+8ff4 hacia donde va la plataforma
+8ff5 hay que tirar
+8ff6 los racimos guardados
+8ff7 las reliquias
+8ff8 vueltas desarmada
+8ff9 vueltas de invulnerable
+8ffa el final de la lista de objetos cogidos
+8ffc la lista de objetos cogidos
+9056 va montada en la plataforma
+9057 hay que soltar el disparo
+9058 lineas de Hundra que se dibujan
+9059 bytes del muneco
+905b el bufer
+8fad lo que suena en la partida: musica o efectos
+8384 el gancho de la interrupcion
+8f9f el control: 0 teclado, 1 mando
+8fa0 el contador de cuadros del menu
+8fa1 el contador de cuadros de los efectos
+8fa2 la clase de la pieza
+8fa3 la lista del canal A
+8fa5 la lista del canal B
+8fa7 la lista del canal C
+8faa la pagina que se prueba
+8fab la ranura
+8fac la parte de la ranura
+f934 la ranura en la que hay RAM
+8faf por donde va la cancion
+8fb1 el principio de la cancion
+8fb3 el ritmo de los ruidos
+8fb5 la luz de mayusculas
+8fb6 la x de Hundra
+8fb7 la y de Hundra
+8fbc hacia donde mira Hundra
+8fc2 el contador de vueltas
+8eee la tecla de la musica
+8eed la tecla de la pausa
+8eec la tecla de disparo
+8eeb la tecla de saltar
+8eea la tecla de la derecha
+8ee9 la tecla de la izquierda
+9239 la x del enemigo 1
+923a la y del enemigo 1
+9243 esta el enemigo 1
+9244 es un objeto
+9245 su tipo
+934d el arma 1, en el aire
+9358 el arma 2, en el aire
+753a la primera puerta
+7c8f la segunda puerta
+8f8f la copia de los registros del PSG
+934f el +9 del arma 1
+935a y el de la 2
+8cb3 la pila, guardada en la instruccion que la devuelve
+8ce8 la pila, guardada en la instruccion que la devuelve
+8d31 la pila, guardada en la instruccion que la devuelve
+8d6e la pila, guardada en la instruccion que la devuelve
+8e2e la pila, guardada en la instruccion que la devuelve
+ix 8ceb 8d34
+0 la x
+1 la y
+2 la x de antes
+3 la y de antes
+4 el paso del salto
+5 en el aire
+6 mira a la derecha
+7 el dibujo
+a quieta
+b el dibujo de andar
+c el contador de vueltas
+d vueltas cayendo a tope
+e ha caido de muy alto
+f las vidas
+10 lo que cayo
+11 tirando
+12 el dibujo del gesto
+ix 9612 96d6
+= 8ceb
+ix 96d7 9a2c
+= 8ceb
+ix 9a65 9a7a
+= 8ceb
+ix 9ab0 9ad4
+= 8ceb
+ix 9b37 9b55
+= 8ceb
+ix 9bb7 9bd2
+= 8ceb
+ix 9c2a 9c45
+= 8ceb
+ix 9cec 9cfc
+= 8ceb
+ix 9d11 9d32
+= 8ceb
+ix 9ddf a4e8
+= 8ceb
+ix ad25 ad8c
+= 8ceb
+ix 8be6 8c07
+= 8ceb
+ix 8d35 8d71
+0 la x
+1 la y
+2 la x de antes
+3 la y de antes
+4 el movimiento en y, o el paso
+5 el movimiento en x
+6 mira a la derecha
+8 el dibujo, byte bajo
+9 el dibujo, byte alto
+a esta
+b es un objeto
+c el tipo
+d que hueco es
+e revienta
+f por donde va reventando
+10 aparece
+11 por donde va apareciendo
+ix 9a7a 9ab0
+= 8d35
+ix 9ad4 9b37
+= 8d35
+ix 9b55 9bb7
+= 8d35
+ix 9bd2 9c2a
+= 8d35
+ix 9c45 9ca0
+= 8d35
+ix 9cbc 9cec
+= 8d35
+ix a604 ac38
+= 8d35
+ix ac3f acc2
+= 8d35
+ix 8e7a 8ee9
+0 la x
+1 la y
+2 la x de antes
+3 la y de antes
+4 hacia donde va: 1, derecha
+7 en el aire
+8 ha dado en algo
+ix 9602 9612
+= 8e7a
+ix 9ca8 9cbc
+= 8e7a
+ix 9d32 9ddf
+= 8e7a
+ix a4e9 a604
+= 8e7a
+iy a53c a58a
+0 la x
+1 la y
+2 la x de antes
+3 la y de antes
+4 el movimiento en y, o el paso
+5 el movimiento en x
+6 mira a la derecha
+8 el dibujo, byte bajo
+9 el dibujo, byte alto
+a esta
+b es un objeto
+c el tipo
+d que hueco es
+e revienta
+f por donde va reventando
+10 aparece
+11 por donde va apareciendo
+iy 9403 958d
+0 el cuadro de la nota
+1 los cuadros que quedan
+2 por donde va, byte bajo
+3 por donde va, byte alto
+4 la envolvente, byte bajo
+5 la envolvente, byte alto
+6 el registro del tono
+7 el registro del volumen
+8 hay lista de ruidos
+9 cuadros hasta el ruido siguiente
+a la lista de ruidos, byte bajo
+b la lista de ruidos, byte alto

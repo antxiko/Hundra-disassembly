@@ -1,0 +1,55 @@
+# Generado por tools/notas.py a partir de src/notas/portada*.txt
+L 0x9f42 portada Arranque del fichero h0: la pantalla de carga
+B 0x9f42 ===== LA PANTALLA DE CARGA =====
+B 0x9f42 El fichero h0 de la cinta: el dibujo, por casillas y ya en el orden del VDP, y un atributo de Spectrum por casilla.
+C 0x9f45 el puerto de registros del VDP
+C 0x9f47 pantalla apagada, 16 K, interrupcion encendida, sprites de 16 x 16
+C 0x9f4f la direccion 0 de la VRAM, para escribir
+C 0x9f59 los otros registros guardan la direccion del puerto
+C 0x9f5d 6144 bytes
+L 0x9f60 portada_dibujo
+C 0x9f6b 0x2000, los colores
+C 0x9f72 768 casillas
+L 0x9f74 portada_casilla
+C 0x9f78 el mismo color en las ocho lineas
+L 0x9f7a portada_linea
+C 0x9f88 0x1800, los nombres: cada casilla, su numero
+L 0x9f92 portada_nombre
+C 0x9fa0 pantalla encendida
+C 0x9fa8 registro 7: borde amarillo oscuro
+L 0x9fb2 color_msx Cambia un atributo de Spectrum por el byte de color del VDP: la misma rutina que lleva el juego en 0x88F9
+C 0x9fb5 la tinta
+C 0x9fba con brillo o sin el
+L 0x9fc5 color_sin_brillo
+L 0x9fc8 color_tinta
+C 0x9fca a los cuatro bits altos
+C 0x9fd3 el papel
+L 0x9fe7 papel_sin_brillo
+L 0x9fea color_junta
+D 0x9ff0 0x9ff8 colores_sin_brillo Los ocho colores del Spectrum sin brillo: 1, 4, 6, 13, 12, 7, 10 y 14
+F 0x9ff0 8
+D 0x9ff8 0xa000 colores_con_brillo Y con brillo: 1, 4, 8, 13, 2, 7, 11 y 15
+F 0x9ff8 8
+D 0xa000 0xb800 dibujo El dibujo, 768 casillas de ocho bytes, por filas
+F 0xa000 8
+D 0xb800 0xbb00 atributos Los atributos, uno por casilla. En la esquina de abajo a la derecha, la firma "LOPEZ" y un paisaje pequeno
+F 0xb800 32
+C 0x9f42 espera al barrido
+C 0x9f56 lo que hara falta al final: la direccion baja, cero
+C 0x9f5a el dibujo, detras de las tablas
+C 0x9f65 quedan?
+C 0x9f6d 0x2000
+C 0x9f75 D = el color
+C 0x9f82 quedan?
+C 0x9f8a la tabla de nombres
+C 0x9f91 el primer nombre, cero
+C 0x9f96 quedan?
+C 0x9f9c espera al barrido para ensenarla de golpe
+C 0x9fb7 el color de la tinta
+C 0x9fc9 D = el color
+C 0x9fd2 otra vez el atributo
+C 0x9fdc con brillo o sin el
+C 0x9feb el color del papel
+C 0x9fec tinta arriba y papel abajo
+C 0x9f97 queda algo por hacer?
+C 0x9fd5 entre ocho: la columna de casillas

@@ -1,0 +1,213 @@
+; ------------------------------------------------------------------ mas detalle
+839c los dos primeros tercios y el tercero: 6144 bytes
+83c7 el di de 0x83B6 solo protege la direccion
+8405 al pasar de 256 no cambia de fila: suma uno al byte alto
+8481 fila 19, columna 6
+856c h = d = 0xF2, l = 0 y e = 1
+8604 el nombre de la fila 8
+8611 y el de la fila 10
+8648 en su sitio de 0x8EE9
+8653 la segunda letra espera en A'
+865f la casilla de al lado
+866d la tecla siguiente
+8694 las filas que ya se han mirado
+8698 fila x 8 + bit
+86cf 704 casillas menos una
+86df 0xE000-0xE1FF, y uno mas
+86e6 L vale cero
+86f8 la direccion de la pieza, a la pila
+8703 B = 0 o 1
+8715 columna x 2 + el bit suelto
+871a BC = el tercer byte de la pieza en la lista
+871b HL = la pieza
+8721 a los bits 0 y 1
+872b el tercer byte
+8743 la pieza siguiente
+875c la pieza siguiente
+877e sale por la derecha y entra por la izquierda
+87b6 las columnas, del ld c,0 que se ha cambiado
+87cc y otra vez
+8803 al principio de una fila de casillas los cinco bits bajos de linea son cero
+880d otra pagina de 256
+8828 la columna
+8835 el color ya va al bufer en el formato del VDP
+884c el acarreo entra a cero: 0x8820 no deja ninguno
+8904 sin brillo
+8921 los tres bits del papel, abajo
+8934 tinta y papel juntos
+8943 el contador va de 0 a 3
+89c3 A sale con un 1: es lo que mira el cp de los que llaman
+89f1 bit + 1 vueltas del rrca
+8a1f la direccion que pide la rutina: pagina y ceros
+8a40 la parte, a los bits 2 y 3
+8a42 el bit 7: ranura ampliada
+8a57 Z si es RAM
+8a5f la ultima parte
+8b11 ocho lineas
+8b1d la fila de casillas siguiente del rotulo: 72 bytes
+8b40 y al dibujo de la linea siguiente
+8b78 y la fila de casillas siguiente: 24 bytes
+8bc2 la direccion del principio de la linea
+8bcd mas la columna
+8bdc la direccion de la fila en el VDP
+8be3 mas la columna, ocho bytes por casilla
+8d96 0 a 3
+8d99 dos unos arriba, que el bucle lleva a la pagina
+8dae un 0x55 por ranura: 0x00, 0x55, 0xAA o 0xFF
+8db1 solo los bits de esa pagina
+8e27 24 bytes por fila
+8e65 dos bytes por linea
+8e6e el numero lo pone 0x8E38
+8e73 24 bytes hechos
+8eb1 0 a 3
+8eb8 los cuatro bits del color
+8ec7 el quinto dibujo
+9426 0xFFFF si los dos son 0xFF
+942c vuelta al principio
+9458 registro 7 = 0xB8
+945f registro 6 = 31
+9467 registro 9
+946c registro 10
+94b1 en el ultimo cuadro ya esta en cero
+94ca los tres canales pasan al paso siguiente
+9539 registro 7
+9549 el byte bajo del periodo
+9552 el alto
+9566 el byte bajo
+956d y el alto
+9574 los dos bytes a cero: silencio
+9583 el volumen de ese cuadro
+95bb la direccion de verdad
+95c6 55 piezas
+95df 242 bytes
+95ff limpia la pantalla
+9649 sin acarreo: apagada
+964f sin acarreo: apagada
+9655 sin acarreo: apagada
+966b la calavera del panel, con su color normal
+9704 sin pulsar
+971c las dos sumadas
+9726 el dibujo 14, el primero de tirar
+9761 seis o mas
+97aa sin pulsar
+97dc a saltar
+97e5 a la derecha
+97ee a la izquierda
+97f7 musica o efectos
+9800 a la pausa
+9855 fila 8, columna 14
+9900 hay pared: no salta
+9905 los dibujos, desde el primero
+99e5 y fuera: habitacion nueva
+9a09 no es esa habitacion
+9a19 el final
+9a6c 40 lineas
+9a92 lo que habia debajo del enemigo 1
+9a9f y del 2
+9aac y del 3
+9b3c Hundra, encima de todo el fondo
+9caf hay que tirar?
+9d15 cobra el dano de uno en uno
+9d18 si es invulnerable
+9df2 dos bytes por dibujo
+9e06 0x50 menos: la fila de arriba
+9e0f lo mismo en el otro mapa
+9e14 la pinta y la ensena
+9e35 los enemigos, al azar cada vez que se entra
+9e4f 0x50 mas: la fila de abajo
+9e57 lo mismo en el otro mapa
+9e80 a la derecha
+9eb3 una casilla son dos bytes
+9eba lo mismo en el otro mapa
+9efc una casilla son dos bytes
+9f03 lo mismo en el otro mapa
+9f94 la y de los pies, menos ocho, contra la de la plataforma
+9fc4 lleva un objeto
+9fee entre los dos limites?
+a032 pared
+a071 pared en la segunda
+a078 en la tercera
+a07f en la cuarta
+a086 y en la quinta
+a0a4 sin mirar suelo ni teclas: solo dibujar
+a0b2 0 pasa a 1
+a0b5 6 o mas, o negativo, pasa a 1
+a0c5 ya no queda nada fuera
+a0f9 la habitacion entera
+a0fe cinco cuadros mas
+a10f 4096 bytes: dos tercios
+a12f el panel, a la memoria: la partida siguiente lo necesita
+a138 energia llena
+a143 la habitacion, otra vez entera
+a165 y a seguir jugando
+a194 menos de 12: seis casillas
+a35f fila 16, columna 0: encima del panel
+a359 la partida siguiente necesita el panel
+a37d una pausa de unas centesimas
+a392 la casilla de abajo: 32 menos, contando desde cero
+a3a1 28 casillas
+a3ac cuatro cuadros asi
+a3bb 512 nombres
+a3d4 a medio bajar del salto
+a417 la linea de abajo de la casilla
+a448 cualquier cosa que no sea cero
+a467 cuantas veces gira el cero
+a469 un solo cero
+a46e la mascara con el pixel a cero
+a476 la primera lectura no vale: es lo que el VDP ya tenia
+a47c esta si
+a4b0 ocho pixeles, linea 3
+a4b4 y linea 4
+a4b9 la casilla de al lado
+a4c8 siete pixeles
+a4fd y el decorado
+a506 hacia la izquierda?
+a510 dara en algo: fuera en la vuelta siguiente
+a562 de +16 a -16
+a56d de +16 a -16
+a630 sigue en el aire
+a666 la casilla de abajo
+a668 y la de mas abajo
+a691 la de la derecha
+a693 y la otra
+a6a2 dos bytes por rutina
+a777 sin el bit 7, no hay
+a789 48 bytes
+a7c6 un dado de dos caras
+a7dc a suertes entre cuatro
+a7f6 0, 4, 8 o 12
+a801 a -6, -2, 2 o 6
+a80b el signo al reves: 1 si va a la derecha
+a847 0 a 127
+a85d 0 o 4
+a899 por dieciseis
+a8de tres casillas de la primera fila
+a8eb y tres de la tercera
+a8f0 cero si las nueve estan libres
+a902 no hay objeto
+a90c por ocho
+a963 el byte que tenia, con su bit 3
+a971 60 bytes a cero
+a9f5 se ha acabado el salto
+a9fd por la izquierda
+aa02 por la derecha
+aa2f Hundra esta a la izquierda
+aa7d por la izquierda, se queda
+aa82 y por la derecha
+aa8a por arriba
+aa8f por abajo
+aab1 el signo de la velocidad
+aab3 uno si es positiva
+ab1b por la derecha, 20 pixeles
+ab32 por arriba, se queda
+ab3a en los bordes, media vuelta
+ab3f y en el otro
+ab78 de +8 a -8
+ab83 de +8 a -36
+abb5 dos bytes por rutina
+ac22 el byte de la casilla, todavia con el objeto
+ac42 dos vueltas por dibujo
+ac93 dos vueltas por dibujo
+acf4 a color del MSX
+ad08 la fila de casillas de abajo
+ad8f los bits 4 y 5 de la x

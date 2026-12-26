@@ -1,0 +1,61 @@
+=cca0 monta1 Arranque del fichero h4: baja a la RAM de la pagina 1 lo que se ha cargado en 0x8CA0
+#cca0 ===== BAJA LOS DATOS A LA PAGINA 1 =====
+#cca0 El fichero h4 de la cinta, que se ejecuta nada mas cargarse. Busca RAM en la pagina 1 y copia alli el fichero h3, que esta en 0x8CA0.
+#cca0 Luego deja puesta otra vez la ranura de antes: el BASIC tiene que seguir leyendo la cinta.
+cca1 la pagina 1
+cca6 la ranura del BASIC, para volver
+cca9 0x4000, el byte alto
+ccb7 la ranura del BASIC
+ccba BIOS ENASLT
+=ccbf baja_datos
+ccbf 0x64 bytes antes de los datos y del destino: los 100 primeros caen en la ROM de la pagina 0 y se pierden
+ccc5 un banco entero, mas de lo que ocupan
+=cccb ranura_de A = la ranura que hay puesta en la pagina B, con la forma que pide la BIOS
+cccb el registro de ranuras del PPI
+=cccf ranura_corre
+=ccd6 ranura_mira
+ccdb EXPTBL: esta ampliada?
+cce5 cuatro mas alla, SLTTBL: que parte tiene puesta
+=cceb parte_corre
+=ccf2 parte_mira
+=ccf8 busca_ram Prueba las cuatro ranuras, de la 3 a la 0
+=ccfa busca_ranura
+cd00 EXPTBL
+cd14 BIOS ENASLT
+cd1a Z: es RAM, y se queda puesta
+=cd1b busca_otra
+=cd26 busca_ampliada
+=cd27 busca_parte
+cd2e el bit 7: ranura ampliada
+cd40 BIOS ENASLT
+=cd51 prueba_ram Copia los 16 bytes de 0xCCF8 al principio de la pagina y mira si se quedan. Z si es RAM
+cd57 sirven cualesquiera: los de la propia busqueda
+=cd65 prueba_byte
+cd67 no es RAM
+:cd6d cd70 variables 1 La pagina, la ranura y la parte que se estan probando
+cca0 sin interrupciones mientras se cambian ranuras
+ccab los que prueban la pagina la leen de aqui
+ccc2 0x64 bytes por debajo de 0x4000
+cccd uno mas: el bucle resta antes de mirar
+ccd2 dos bits por pagina
+cce0 el bit 7 de EXPTBL
+cce3 0x80 + ranura, o la ranura sola
+ccea la pagina, otra vez
+ccee dos bits por pagina
+ccf4 la parte, a los bits 2 y 3
+ccfd la ranura
+cd0b la direccion: la pagina y ceros
+cd11 la ultima que se ha puesto
+cd17 Z si es RAM
+cd1e la ranura siguiente hacia abajo
+cd22 no ha encontrado RAM: queda 0xFF
+cd27 la parte, de 0 a 3
+cd2c a los bits 2 y 3
+cd31 y la ranura
+cd3d la ultima que se ha puesto
+cd43 Z si es RAM
+cd4b la ultima parte
+cd5d el origen y el destino, para comparar
+cd5f escribe
+cd63 los dieciseis
+cd66 se ha quedado?

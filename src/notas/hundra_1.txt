@@ -1,0 +1,336 @@
+; ------------------------------------------------------------------ arranque y pantalla
+=8383 arranque Aqui entra el USR(0) del cargador. Luego es la rutina de interrupcion: la tabla de IM 2 trae todas las interrupciones a este jp
+#8383 ===== HUNDRA (DINAMIC): EL JUEGO =====
+#8383 Lo que hay fuera de este listado: el sonido, los mapas y los textos en 0x3200 (pagina0, dentro de una copia de la BIOS en RAM) y los
+#8383 dibujos y las habitaciones en 0x4000 (pagina1). La BIOS se sigue llamando: teclado, mando, PSG, luces y clic de las teclas.
+8383 el 0x8384 se cambia en marcha: es el gancho de la interrupcion (musica 0x9481, menu 0x8506, efectos 0x8939)
+=8386 borra_pantalla Apaga la pantalla, la deja en negro y pone los nombres en orden: las 768 casillas con su propio dibujo
+8387 espera al barrido para no ensuciar la imagen
+838a registro 1: pantalla apagada, 16 K, interrupcion encendida, sprites de 8 x 8
+8393 registro 7: borde y fondo negros
+8399 los patrones
+83a4 los colores: a cero, todo transparente
+83af 0x5800 es 0x1800 con el bit de escribir: la tabla de nombres
+83b2 bc = 768 nombres
+83bd el nombre de cada casilla es su numero, 0-255 en cada tercio
+83c2 or de b y c: quedan?
+=83c9 rellena_vram Escribe BC veces el byte E en la VRAM a partir de HL
+83cd el bit 6: la direccion es para escribir
+83d5 quedan?
+=83db copia_a_vram Copia BC bytes de HL a la VRAM a partir de DE
+83df para escribir
+83e8 quedan?
+=83ee escribe Escribe un texto. C = fila, B = columna, DE = el texto: un byte de color y las letras, la ultima con el bit 7 puesto
+83ee la fila es el byte alto de la direccion: 256 bytes por fila de 32 casillas
+83f1 la columna por 8, el byte bajo
+83f8 el numero de color del texto
+=83fb escribe_letra
+83fc la letra
+8402 ocho bytes mas alla, la casilla siguiente
+=8409 escribe_sigue
+8409 el bit 7: era la ultima
+=8410 pinta_letra Pinta la letra A en la direccion de VRAM HL con el color C
+8413 fuera la marca de ultima letra
+8416 ocho bytes por letra
+8419 el tipo de letra; el codigo 0 caeria aqui y el espacio, en 0xB803
+8420 la direccion, ya con el bit de escribir
+8426 los ocho bytes del dibujo; deja B a cero
+842b el color 1 es el primero
+842c por ocho: cada color son ocho bytes, uno por linea de la letra
+8432 los degradados de las letras
+843d la misma casilla en la tabla de colores, 0x2000 mas alla
+=8441 ocho_bytes Manda ocho bytes de DE al VDP. pinta_letra entra aqui cayendo, para el color
+=8443 ocho_bytes_otro
+=844b menu_textos El menu: las cuatro opciones, los creditos y los dos avisos
+844b fila 8, columna 12
+844e "1-TECLADO"
+8457 "2-JOYSTICK"
+8460 "3-DEFINIR"
+8469 "0-JUGAR"
+8472 "Programa: Ricardo Puerto"
+847b "Graficos: Raul Lopez"
+8484 "Zeus Software 1988"
+848d el signo de copyright y "Dinamic Soft. 1988"
+8496 la flecha que senala TECLADO
+849f la misma flecha, en JOYSTICK
+84a5 el rotulo de arriba
+84a8 deja a la vista solo la flecha del control elegido
+=84ab enciende_pantalla Registro 1: la pantalla otra vez a la vista
+84ae pantalla encendida, 16 K, interrupcion, sprites de 8 x 8
+=84b8 definir_textos La pantalla de elegir teclas
+84bb "Izquierda"
+84c4 "Derecha"
+84cd "Salto"
+84d6 "Disparo"
+84df "Pausa/Reinicio"
+84e8 "Musica/Sonidos"
+84f1 "Zeus Software 1988"
+84fa el signo de copyright y "Dinamic Soft. 1988"
+=8506 int_menu Interrupcion del menu: la musica, y cada cuatro cuadros hace correr los colores de las franjas de arriba y de abajo
+8507 el estado del VDP: el bit 7 dice si es el fin de cuadro
+851b un cuadro de cada cuatro
+8523 los colores de las dos primeras filas de la pantalla
+8529 y los de las dos ultimas
+852f 0x3882 a 0x3881: corre la lista de colores un byte
+8535 el primero vuelve a entrar por el final
+853b el ultimo sitio, que ahora tiene hueco
+=853d menu_saca_registros
+=8540 menu_fin
+=8543 pinta_franjas Pinta 64 casillas seguidas de la tabla de colores HL: 32 con los ocho primeros colores y 32 con los ocho siguientes
+8549 una fila de 32 casillas
+=854b franja_1
+854b los ocho primeros
+=8557 franja_2
+8557 los otros ocho
+=8562 pon_im2 Prepara IM 2: 257 bytes 0x83 en 0xF200, asi que cualquier interrupcion entra por 0x8383
+8567 I = 0xF2: la tabla empieza en 0xF200
+8570 el mismo byte dos veces: la direccion es 0x8383 sea cual sea el del bus
+=8576 menu El menu. Sale cuando se pulsa 0
+8576 para que las franjas de color no arranquen a la vez que el dibujo
+857b lo que sonaba en la partida que se acaba de jugar
+8584 si no estaba sonando la musica, que empiece
+=8587 menu_pinta
+8587 mientras se borra la pantalla, solo la musica
+8590 y luego la musica y los colores que corren
+8599 nada pulsado antes de empezar a mirar
+=859c menu_mira Lee la fila 0 del teclado: 0, 1, 2 y 3
+859d BIOS SNSMAT: un 0 es una tecla pulsada
+85a0 la tecla 0
+85a4 la tecla 1
+85a8 la tecla 2
+85ac la tecla 3
+=85b3 menu_juega A jugar
+85b5 BIOS CHGCAP: apaga la luz de mayusculas
+=85b9 menu_teclado Opcion 1, el teclado
+=85c3 menu_mando Opcion 2, el mando
+=85ce menu_definir Opcion 3: pantalla de elegir teclas y vuelta al menu
+85e3 despues de elegir teclas se juega con ellas
+=85ea marca_control Pone la flecha en TECLADO o en JOYSTICK cambiando dos nombres de la tabla
+85ea 0, teclado; 1, mando
+85f1 teclado: el nombre 0x0A, la flecha, en la fila 8 y el 0x00, vacio, en la fila 10
+=85f7 marca_mando
+85f7 mando: 0x40, vacio, en la fila 8 y 0x4A, la flecha, en la 10
+=85fa marca_pon
+85fa 0x190A: fila 8, columna 10
+8608 dos filas mas abajo
+=8616 define_teclas Pide seis teclas, sin dejar repetir, y las apunta en 0x8EE9
+8619 las teclas de ahora, fuera: 0xFF no es ninguna
+8626 fila 7, columna 23: junto a "Izquierda"
+862c seis teclas
+=862e define_otra
+=8630 define_pide
+8634 ya esta entre las elegidas?
+=8639 define_compara
+=8644 define_repetida Repetida: se pide otra
+=8648 define_apunta
+8649 dos letras por tecla
+864e los nombres de las teclas
+8657 el color de los nombres
+8669 dos filas mas abajo, a la columna del principio
+8672 segundo y medio a 50 cuadros, para leer la ultima
+=8674 define_espera
+=8679 lee_tecla Espera una tecla y devuelve en A su numero: fila x 8 + bit
+=867a lee_fila
+867b BIOS SNSMAT
+867e todo unos: en esta fila no hay nada
+8684 las filas 0 a 9
+=868c lee_bit
+=868f lee_cuenta Cuenta que bit esta a cero
+8695 la fila por ocho
+8699 el numero espera en A' a que se suelte
+=869a suelta_teclas Espera a que no haya ninguna tecla pulsada
+=869c suelta_fila
+86a0 algo pulsado: vuelta a empezar
+86a8 el numero de la tecla de lee_tecla
+=86aa espera_tecla Espera a que se suelte todo y despues a que se pulse algo
+=86ad espera_vuelta
+=86af espera_fila
+86b3 todo unos: nada
+; ------------------------------------------------------------------ las habitaciones
+=86bc pinta_habitacion Monta en RAM la habitacion que senala 0x8FE8, con sus colores y lo que se puede pisar, y la pasa al VDP
+#86bc ===== LAS HABITACIONES =====
+#86bc Una casilla del mapa (0x326E) es la direccion de una lista de piezas menos 0x32. Cada pieza de la lista son tres bytes:
+#86bc numero (bits 0-5), del reves (bit 6) y columna impar (bit 7); fila y columna / 2; hacia abajo (bit 7), clase (bits 5-6) y veces.
+#86bc La clase es la de las casillas que no lleven el bit 7 en su atributo: 0 aire, 1 mata, 2 suelo, 3 suelo y pared.
+86c3 lo que se resta en el mapa
+86c9 0xDB40, la clase de cada casilla: 22 filas de 32, a cero
+86d6 los colores, a 0xE0: tinta gris sobre transparente
+86e3 el dibujo, a cero
+=86ea hab_pieza La pieza siguiente de la lista
+86eb el numero de pieza
+86f1 la tabla de las 55 piezas
+86fa la quiere del reves?
+=86ff hab_sitio DE = donde va la pieza en el dibujo de 0xE200
+8702 el bit 7 es el de abajo de la columna
+8706 los cuatro bits altos, la fila
+870e 256 bytes por fila de casillas
+8712 y los bajos, la columna partida por dos
+871e la clase, bits 5 y 6
+8726 el bit 7: se repite hacia abajo
+872c las veces
+872f el ancho de la pieza
+=8732 hab_derecha Repite la pieza hacia la derecha
+873b un ancho mas alla
+8745 un 0xFF acaba la lista
+=874c hab_abajo Repite la pieza hacia abajo: 0x87F0 ya deja DE en la linea de despues
+874d las veces
+=8750 hab_abajo_otra
+875e un 0xFF acaba la lista
+=8765 pieza_del_reves Copia la pieza a 0xDE00 y le da la vuelta como en un espejo; luego sigue como una normal
+876a la copia es siempre de 0x1F0 bytes, sea como sea la pieza
+8772 lineas
+8774 y columnas: el numero se escribe en el ld c,0 de abajo
+=8779 reves_linea
+=877b reves_byte Da la vuelta a los ocho bits
+=877e reves_bit
+878b tras la primera linea de cada casilla van los atributos: esos no se giran
+=8795 reves_salta
+=879a reves_fin_linea
+879c segunda vuelta: ahora, el orden de los bytes de cada linea
+=87a6 reves_orden
+87a8 una linea de trabajo
+=87ac reves_copia
+=87ba reves_pone
+87c2 y el orden de los atributos, cuando toca
+=87d0 reves_copia_at
+=87de reves_pone_at
+=87e6 reves_fin
+87e9 a pintar la copia
+=87f0 pinta_pieza Pinta una vez la pieza HL en DE, dibujo y atributos
+87f0 lineas
+87f3 las columnas, para el ld c,0 de los atributos
+=87f8 pieza_linea
+=87fa pieza_byte
+8804 primera linea de una fila de casillas: detras del dibujo vienen sus atributos
+8809 la linea de abajo
+=8811 pieza_otra
+=8815 pinta_atributos Una fila de atributos: el color al bufer de colores y la clase, a 0xDB40
+8818 la fila de casillas
+881e por 32
+8830 las columnas: el numero lo pone 0x87F3
+=8832 atributo
+8833 sin el bit 7, que no es color
+8839 con el bit 7 puesto la casilla no estorba
+=8846 apunta_clase Apunta la clase de la casilla para los choques
+8849 de los colores de 0xE000 al mapa de choques, 0xDB40, que tiene tres filas mas por arriba
+=8855 manda_habitacion Pasa la habitacion de la RAM al VDP: 28 columnas por 16 filas
+8857 la esconde: los nombres de los dos primeros tercios, todos a la casilla 0, que esta vacia
+8862 la columna 2: las dos primeras no se ven
+8865 patrones, fila 0, columna 2
+=886a manda_fila
+886a 28 casillas
+8873 32 bytes por linea
+=8876 manda_casilla Las ocho lineas de una casilla
+8896 y a la casilla de la derecha
+889d la fila siguiente
+88a5 los mismos sitios en la tabla de colores
+=88ad manda_colores
+=88b5 manda_color El mismo color para las ocho lineas de la casilla
+88b8 la espera que pide el VDP
+88da y las cuatro columnas que no se ven
+88e0 la ensena: los nombres vuelven a su orden
+=88ee manda_nombres
+=88f9 color_msx Cambia un atributo de Spectrum (tinta 0-2, papel 3-5, brillo 6) por el byte de color del VDP
+88fd la tinta
+8902 con brillo o sin el
+8907 los ocho colores con brillo
+=890d color_sin_brillo
+=8910 color_tinta
+8912 la tinta va en los cuatro bits altos
+891b el papel
+8929 el papel, con la misma tabla
+=892f papel_sin_brillo
+=8932 color_junta
+; ------------------------------------------------------------------ efectos
+=8939 int_efectos Interrupcion de los efectos de sonido: tres listas a la vez, un paso cada cuatro cuadros
+#8939 ===== EFECTOS DE SONIDO =====
+#8939 Tres punteros, uno por canal: 0x8FA3, 0x8FA5 y 0x8FA7. Cada paso son dos bytes: volumen (bits 4-7), ruido (3), tono (2) y los dos bits
+#8939 altos del periodo; y el byte bajo. Con 0xFF el canal calla y se queda ahi. Los catorce registros del PSG van enteros en cada paso.
+893a el estado del VDP
+8944 un cuadro de cada cuatro
+8955 el mezclador empieza con todo apagado
+895d registro 8, su volumen
+8963 enciende el tono de A
+=8965 efecto_ruido_a
+8968 enciende el ruido de A
+=896a efecto_canal_b
+8977 registro 9
+897d el tono de B
+=897f efecto_ruido_b
+8982 el ruido de B
+=8984 efecto_canal_c
+8991 registro 10
+8997 el tono de C
+=8999 efecto_ruido_c
+899c el ruido de C
+=899e efecto_mezcla
+89a1 registro 7, el mezclador
+=89a7 efecto_paso Lee un paso: E = volumen, el periodo a (IX). Sale con Z si hay tono y NC si no hay ruido
+89aa 0xFF: se acabo, volumen 0
+89ad el volumen, en los cuatro bits altos
+89b8 los dos bits altos del periodo
+89be el byte bajo
+89c5 el bit 2 y el 3 acaban en el cero y en el acarreo
+=89cc manda_psg Los catorce registros al PSG
+=89d0 psg_registro
+89d1 BIOS WRTPSG
+=89e0 efectos_fin
+=89e3 tecla Mira la tecla A (fila x 8 + bit). Sale sin acarreo si esta pulsada
+89e4 la fila
+89ea BIOS SNSMAT
+89ef el bit
+=89f4 tecla_gira
+; ------------------------------------------------------------------ RAM en las paginas 0 y 1
+=89fa pon_ram Busca RAM para las paginas 0 y 1 y las deja puestas: ahi estan la copia de la BIOS y los datos
+89fb la pagina 0
+8a02 la pagina 1, 0x4000
+=8a0c busca_ram Prueba las cuatro ranuras, de la 3 a la 0, para la pagina que diga 0x8FAA
+=8a0e busca_ranura
+8a14 EXPTBL: el bit 7 dice si la ranura esta ampliada
+8a28 como el ENASLT de la BIOS, pero propio: la BIOS desaparece al cambiar la pagina 0
+8a2e Z: es RAM, y se queda puesta
+=8a2f busca_otra
+=8a3a busca_ampliada Ranura ampliada: prueba sus cuatro partes
+=8a3b busca_subranura
+8a3e el numero de ranura como lo pide la BIOS: 0x80 + parte x 4 + ranura
+=8a65 prueba_ram Copia los 16 bytes de 0x8A0C al principio de la pagina y mira si se quedan. Z si es RAM
+8a68 en 0x0000 o en 0x4000: los 16 primeros bytes de la RAM buena se quedan con esto
+8a6b los bytes de prueba son el principio de esta misma busqueda
+=8a79 prueba_byte
+8a7b no se ha quedado: no es RAM
+; ------------------------------------------------------------------ el panel
+=8a81 pon_panel Pinta el panel de abajo, que esta en 0xD418: 2048 bytes de dibujo y 256 de color
+8a84 el tercer tercio de la pantalla
+8a8d sus colores, uno por casilla
+=8a9c panel_casilla
+=8a9e panel_color
+=8aad guarda_panel Lee del VDP el panel y lo guarda en 0xD418: en la partida esa memoria se usa para otras cosas
+8ab0 un byte mas alla y con el bit de escribir: lo primero que da el VDP es lo que ya tenia leido
+=8abc panel_lee
+8ac6 los colores: solo una linea de cada casilla
+=8acf panel_lee_color
+8ad5 da lo leido la vez anterior: el color de esta casilla
+=8ae1 panel_sigue
+=8ae8 pinta_rotulo El rotulo del menu: 8 x 3 casillas, cada una con su atributo
+8aeb fila 3, columna 12
+=8af1 rotulo_fila
+=8af5 rotulo_casilla
+=8af9 rotulo_byte
+8b03 el dibujo va por lineas: ocho bytes hasta la linea de abajo
+=8b0b rotulo_atributo
+8b0c en la primera linea, el color: C vale 8
+=8b27 rotulo_color Pone el color de una casilla del rotulo, con el atributo que hay en HL
+8b27 la tabla de colores
+8b29 0x8B02 ya ha sumado uno: la primera linea de cada casilla se queda con el color de la de su izquierda
+8b32 el atributo viene tras la primera linea
+=8b36 rotulo_color_linea
+8b3f se salta la fila de atributos
+=8b46 pinta_vidas Pinta en el panel el numero de vidas: A = 0 a 4
+8b46 el dibujo del 0 esta en 0xB697
+8b4a cada dibujo, 73 bytes: 3 x 24 y uno de mas
+=8b4d vidas_busca
+8b52 fila 18, columna 5
+=8b58 vidas_fila
+=8b61 vidas_casilla
+=8b65 vidas_byte
+8b68 tres bytes por linea

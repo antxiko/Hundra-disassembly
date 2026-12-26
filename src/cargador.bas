@@ -1,0 +1,12 @@
+10 COLOR1,1,1:SCREEN2
+20 CLEAR 200,35499!
+30 BLOAD"cas:",R
+40 BLOAD"cas:"
+50 BLOAD"cas:",R
+60 BLOAD"cas:"
+70 BLOAD"cas:",R
+80 CLEAR 200,&HF37F
+90 BLOAD"cas:"
+100 FORA=1TO1500:NEXT
+110 DEFUSR=&H8383:A=USR(0)
+

@@ -1,0 +1,742 @@
+; ------------------------------------------------------------------ dibujar
+=8b82 pon_tablas Hace las dos tablas de direcciones: la de cada linea en la RAM y la de cada fila en el VDP
+#8b82 ===== DIBUJAR LOS MUNECOS =====
+#8b82 La pantalla de trabajo es 0xE200, 32 bytes por linea. En cada vuelta se quitan los munecos (se devuelve lo que habia debajo), se guarda
+#8b82 el fondo del sitio nuevo, se dibujan y se mandan al VDP solo los trozos tocados. Los colores no se tocan: el muneco toma el de la casilla.
+#8b82 La y de los munecos empieza 24 lineas por encima de la pantalla: y = 24 es la linea de arriba.
+8b8b a cero: las 24 primeras lineas, encima de la pantalla, se quedan apuntando a 0x0000
+8b8f primero la de las filas del VDP
+8b92 la linea 24, la primera que se ve
+8b98 128 lineas
+=8b9a tabla_linea
+=8ba6 tabla_linea_sigue
+=8ba9 tabla_filas La direccion en el VDP de cada una de las 16 filas, ya con el bit de escribir
+8ba9 la entrada 3: las tres primeras son las de encima de la pantalla y valen cero
+=8bb1 tabla_fila
+=8bb9 donde_ram Con B = x y C = y: HL = la entrada de esa linea en la tabla y DE = la direccion del byte
+8bbc dos bytes por linea
+8bc6 ocho pixeles por byte
+=8bd0 donde_vram Con B = x y C = y: HL = la entrada siguiente a la de esa fila de casillas y DE = la direccion en el VDP
+8bd4 fila de casillas por dos
+8bd6 la tabla de 0xDB1A menos las tres filas de arriba
+8be1 ocho bytes por casilla
+=8be6 prepara_hundra Copia el dibujo de Hundra (HL) y su mascara, y los corre cuatro pixeles si la x lo pide
+8be6 se salta el 0x28 de delante, que nadie lee
+8bea 3 x 40 bytes
+8bef otro 0x28, y la mascara
+8bf8 Hundra va de cuatro en cuatro pixeles: corrida o sin correr
+8bfd si no hay que correrla, una espera en vez del trabajo, para que el juego no vaya a tirones
+=8c00 prepara_espera
+=8c07 corre_cuatro Corre el dibujo cuatro pixeles a la derecha: de cada byte pasan cuatro bits al siguiente
+8c0a cuarenta lineas
+=8c0c corre_dibujo
+8c0e la mitad alta baja; por la izquierda entran ceros
+8c22 y la mitad baja del byte anterior sube a la alta del siguiente
+8c36 lo mismo con el tercero
+8c43 ahora la mascara
+=8c45 corre_mascara
+8c4f por la izquierda entran unos: ahi se ve el fondo
+=8c7f guarda_fondo Guarda lo que hay en la pantalla de trabajo donde va a ir un muneco. 0x9059 bytes en 0x905B, tres por linea
+8c8c la tabla de lineas hace de pila: cada pop da la direccion de la linea siguiente
+8c9f la columna, metida en el ld a,0 de abajo
+=8ca2 guarda_linea Una linea: tres bytes
+8ca8 el P/V del ldi, a salvo: dice si queda algo
+8ca9 la linea siguiente
+8cb2 el numero lo escribe 0x8C88: la pila de verdad
+=8cb6 devuelve_fondo Al reves: devuelve el fondo guardado al sitio de antes (IX+2, IX+3)
+8cc3 otra vez la pila en la tabla de lineas
+=8cd7 devuelve_linea
+8cdd el P/V del ldi, a salvo
+8ce7 la pila de verdad, escrita por 0x8CBF
+=8ceb dibuja_hundra Dibuja a Hundra, tres bytes por linea: el fondo pasa por la mascara y encima va el dibujo
+8cf9 el dibujo ya corrido
+8cfd y su mascara
+=8d0d hundra_linea
+8d2a la primera vez saca otra vez la primera linea: las dos primeras del dibujo caen en el mismo sitio
+8d0e la mascara agujerea el fondo
+8d0f y encima, el dibujo
+8d30 la pila de verdad, escrita por 0x8CF4
+=8d34 dibuja_enemigo Dibuja un enemigo o un objeto, 3 x 16. La mascara y el dibujo van alternados, byte a byte
+8d42 el dibujo que toca, IX+8 e IX+9; ya viene corrido
+8d48 dieciseis lineas
+=8d53 enemigo_linea
+8d54 primero la mascara
+8d56 y luego el dibujo
+8d6d la pila de verdad, escrita por 0x8D3D
+; ------------------------------------------------------------------ ranuras
+=8d71 pon_ranura Pone la ranura A en la pagina de HL. Hace lo mismo que la ENASLT de la BIOS
+#8d71 ===== PONER UNA RANURA =====
+#8d71 Estas tres rutinas hacen el trabajo de la ENASLT de la BIOS (0x0024). Van aparte porque aqui la pagina 0 cambia, y con ella la propia BIOS.
+8d74 ranura ampliada: primero la parte
+8d77 el registro de ranuras del PPI
+=8d7e pon_ampliada
+8d88 SLTTBL: ahi se apunta lo escrito en cada 0xFFFF
+=8d91 saca_mascaras Prepara las mascaras para 0xA8: C, los bits que se quedan; B, los nuevos
+8d93 los dos bits altos de la direccion: la pagina
+=8d9b mascara_pagina
+8da6 la ranura repetida en las cuatro paginas
+=8dac mascara_ranura
+8db4 el signo: el bit 7 es ranura ampliada
+=8db6 pon_parte Escribe la parte en el registro 0xFFFF, con esa ranura puesta un momento en la pagina 3
+8dc7 la parte de la ranura, bits 2 y 3
+=8dce parte_repite
+8dd9 el registro se lee al reves
+8de3 la pagina 3, como estaba
+; ------------------------------------------------------------------ al VDP
+=8dea manda_trozo Manda al VDP el trozo que hay en 0x905B: filas de tres casillas, tantas como diga 0x9059
+8deb la x, a columna de casillas: el numero va al ld a,0 de abajo
+8df7 la tabla de filas hace de pila
+8e00 una fila de casillas mas: el muneco no cae justo
+=8e03 trozo_fila
+8e05 direccion 0: esa fila esta por encima de la pantalla
+=8e10 trozo_byte
+=8e19 trozo_salta Se la salta: 24 bytes mas alla
+=8e21 trozo_sigue
+8e2d la pila de verdad, escrita por 0x8DF3
+=8e31 corta_trozo Copia de la pantalla de trabajo al bufer 0x905B en el orden del VDP: casilla a casilla, ocho lineas cada una
+8e38 la columna, para el ld a,0 de abajo
+8e3c desde el principio de la fila de casillas
+8e43 IY recorre la tabla de lineas
+=8e52 corta_fila
+8e52 tres casillas
+=8e54 corta_byte
+8e58 la linea de abajo; al pasar de 256 se acaba la casilla
+8e5e arriba, a la casilla de al lado
+8e62 ocho lineas mas abajo en la tabla
+=8e7a pon_armas Las dos armas que vuelan: son los unicos sprites del VDP
+8e7a la tabla de atributos, 0x1B00
+=8e8b pon_arma Los cuatro bytes del sprite de un arma
+8e9b la y de los munecos empieza 24 lineas por encima
+8ea2 la espera que pide el VDP
+8ea8 un dibujo distinto cada ocho pixeles: el arma gira
+8eba el color cambia en cada vuelta: 2, 3, 6, 7, 10, 11, 14 o 15
+=8ebf quita_arma La esconde con el dibujo 4, que esta vacio
+=8ed0 quita_armas
+; ------------------------------------------------------------------ musica
+=9403 empieza_musica Empieza la musica desde el principio
+#9403 ===== MUSICA =====
+#9403 La cancion (0xADD4) es una lista de pasos: tres punteros, uno por canal, y otro a las envolventes de volumen. 0xFFFF: vuelta a empezar.
+#9403 Cada nota son tres bytes: cuadros que dura y periodo. 0xFF acaba el paso, a la vez en los tres canales. Un canal son doce bytes en 0x905D:
+#9403 +0 cuadro de la nota, +1 cuadros que quedan, +2 por donde va, +4 envolvente, +6 registro del tono, +7 registro del volumen.
+=940a musica_vuelve
+=940d musica_paso Prepara el paso de la cancion que senala 0x8FAF
+9414 tres canales
+=9416 paso_canal
+9428 0xFFFF: se acabo la lista
+=9431 paso_apunta
+9437 doce bytes por canal
+943e detras de los tres canales, las envolventes
+9449 tres de diez bytes, a 0x8FCA
+944e el codigo de jr z: deshace un parche que en esta cinta no hace nadie
+9454 el mezclador: los tres tonos y ningun ruido
+945b registro 6, el periodo del ruido
+9462 los tres volumenes, a cero
+=9471 musica_ei Este ei se cambia por un nop mientras la llamada sale de dentro de la interrupcion
+=9473 calla
+=9478 nota_donde HL = por donde va el canal; Z si no tiene nada
+=9481 int_musica Interrupcion de la musica
+9489 el estado del VDP: solo en el fin de cuadro
+=9499 toca Un cuadro de musica
+949d tres canales; el B = 3 es el canal A
+=949f toca_canal
+=94a3 toca_sin_nota
+94ab sigue la misma nota
+=94b0 toca_nota Una nota nueva: su duracion y su periodo
+94b5 la envolvente, desde el principio: 0xFF pasa a 0 mas abajo
+94c1 detras hay un 0xFF: esta era la ultima, que no llega a sonar, y empieza el paso siguiente
+94c6 sin ei: estamos dentro de la interrupcion
+94cd y el ei, otra vez en su sitio
+=94d3 toca_apunta
+94dc cada nota del canal A
+94e4 enciende o apaga la luz de mayusculas del teclado
+94e9 BIOS CHGCAP
+=94ec toca_volumen
+94ef la envolvente son diez pasos; se queda en el ultimo
+=94f6 toca_pon_volumen
+=94f9 toca_sigue
+=9502 toca_ruidos Un canal sin musica: tocaria una lista de ruidos, con los mismos dos bytes por paso que 0x8939. Solo se entra con un canal a cero
+9505 IX+8 no lo pone nadie: no hay lista
+=9513 ruidos_paso
+9520 0xFF: se acabo
+=952c ruidos_mezcla
+952f con el bit 2, ruido en el canal C
+=9535 ruidos_sin_ruido
+=9537 ruidos_tono
+954d los bits altos del periodo
+9556 el volumen
+=955e ruidos_volumen
+=9563 pon_periodo Los dos registros del periodo de un canal
+=956f mira_volumen C = el volumen de la envolvente, o 0 si la nota es un silencio (periodo 0)
+9571 el periodo de la nota que suena
+=9584 escribe_volumen
+=9587 escribe_psg Registro A, valor C
+9588 BIOS WRTPSG, que acaba con las interrupciones puestas
+; ------------------------------------------------------------------ la partida
+=958d principio Primero la RAM y las tablas; luego el menu y la partida
+#958d ===== LA PARTIDA =====
+958d a partir de aqui la BIOS es una copia en RAM
+9590 los cuatro dibujos del arma, de 8 x 8
+9593 0x3800, los dibujos de los sprites
+=959e principio_arma
+95a4 y el quinto, vacio, para esconderla
+=95a6 principio_vacio
+95ac las 55 direcciones de las piezas vienen restadas
+95b0 0x6003 mas: donde estan de verdad
+=95b5 principio_piezas
+95d9 el primer dibujo de Hundra, otra vez y en otro sitio: el de 0x4000 lo ha pisado la prueba de RAM (0x8A65)
+95e4 la pantalla de carga sigue puesta hasta que se pulse algo
+95ea en la partida se empieza con los efectos, sin musica
+=95f3 otra_partida Vuelta al menu
+=95f6 partida Empieza una partida
+9616 cuatro vidas, sin contar la que se juega
+961a la energia, llena: 0xE5; se acaba en 0x82
+9636 0x62, que es "pared": cierra las dos puertas, que en la cinta vienen abiertas
+9647 las tres reliquias del panel, apagadas
+9659 fila 6, columna 0
+965f su casilla en el mapa de enemigos y objetos, 0x280 mas alla
+9671 la pantalla, a la vista, con sprites de 8 x 8
+9679 empieza en el borde de la izquierda
+969f a uno: en el aire y mirando a la derecha
+96a6 cuarenta lineas de tres bytes
+96ac el fondo de debajo de Hundra
+96b7 los objetos de la partida anterior, a su sitio
+=96c3 entrada Entra sola andando hasta la x 0x84, sin mirar las teclas
+=96d6 bucle Una vuelta del juego con el mando
+96da con el teclado, por el otro lado
+96e0 si nadie dice lo contrario, quieta
+96ea hay que soltar el boton antes de volver a tirar
+96f1 el boton del mando 1
+96f3 BIOS GTTRIG
+=96fe bucle_tira
+9700 BIOS GTTRIG
+9707 desarmada, no tira
+970e ya esta tirando
+971d las dos armas por el aire: no hay mas
+9722 empieza el gesto, desde su primer dibujo
+972a el ruido de tirar, por el canal A
+=9730 bucle_mando
+9732 BIOS GTSTCK: 1 arriba y, en el sentido del reloj, hasta 8
+9735 arriba: salta
+973c arriba y derecha: salta
+9743 arriba e izquierda: salta
+974a los tres de la derecha
+975f 6, 7 u 8: a la izquierda. El 5, abajo, no hace nada
+977a no ha pulsado nada
+=9783 bucle_teclado Una vuelta del juego con el teclado
+9790 hay que soltar la tecla antes de volver a tirar
+=97a4 teclado_tira
+97ad desarmada, no tira
+97c3 las dos armas por el aire
+97c8 empieza el gesto
+97d0 el ruido de tirar, por el canal A
+=97d6 teclado_mueve
+9807 no ha pulsado nada
+=9810 pausa Pausa: SHIFT sigue y STOP deja la partida
+9813 una linea en blanco por arriba
+981c "Pulsa"
+9825 "STOP"
+982e "para abortar"
+9837 y otra por abajo
+9840 "Pulsa"
+9849 "SHIFT"
+9852 "para continuar"
+=985e pausa_mira
+985e fila 7, bit 4: STOP
+9866 fila 6, bit 0: SHIFT
+986e la habitacion entera otra vez, para borrar los letreros
+=9871 pausa_abandona
+9871 fuera la direccion de vuelta: no se vuelve a la partida
+=9878 cambia_musica Musica o efectos: las dos cosas a la vez no pueden ser
+987b lo que suena ahora
+9884 pasa a los efectos
+988d apaga la luz de mayusculas
+9892 un 0xFF: los tres canales, callados
+=98a1 cambia_a_musica
+=98ad cambia_suelta
+=98b7 quieta Nadie ha pulsado nada: Hundra, parada
+98ba en el aire se queda con el dibujo que lleve
+98c5 de cada 128 vueltas, 20 con un dibujo y el resto con otro
+=98d6 quieta_otro
+=98da quieta_pinta
+=98e0 salta Empieza un salto, si no hay pared justo encima
+98e3 la casilla de encima de la cabeza
+98ec el mapa de clases
+98f3 la columna del cuerpo
+98fe 3: pared
+=9910 cae_o_sube Suma a la y el paso del salto: primero sube, luego baja cada vez mas deprisa
+9918 ya cae a lo mas que se cae
+991e cuenta las vueltas cayendo asi
+=9921 paso_salto
+9928 -6 al empezar, 0 a la mitad y 6 al final
+=9934 anda_derecha
+993b las dos a la vez: nada
+9943 en el aire no mueve las piernas
+=9951 anda_derecha_dibujo
+9955 doce dibujos
+995b un pisoton cada media zancada
+=995e anda_derecha_pie
+9967 y otro a la mitad
+=996c anda_derecha_mueve
+9970 si miraba al otro lado, esta vuelta solo se gira
+9976 cuatro pixeles
+=997b anda_derecha_fin
+=9984 anda_izquierda
+998b las dos a la vez: nada
+9993 en el aire no mueve las piernas
+=99a1 anda_izquierda_dibujo
+99a5 doce dibujos
+99ab un pisoton cada media zancada
+=99ae anda_izquierda_pie
+99b7 y otro a la mitad
+=99bc anda_izquierda_mueve
+99c0 si miraba al otro lado, solo se gira
+99c6 cuatro pixeles
+=99cb anda_izquierda_fin
+=99d4 pisoton El ruido del pie, por el canal C
+; ------------------------------------------------------------------ una vuelta
+=99db vuelta Todo lo que pasa en una vuelta: moverse, cambiar de habitacion, enemigos, choques y dibujar
+#99db ===== UNA VUELTA DEL JUEGO =====
+99e3 por arriba
+99eb por abajo
+99f3 por la izquierda
+99fb por la derecha
+9a03 el final esta en la fila 6, columna 32
+9a0f la x que acaba de poner la tecla: 0x6C es dar un paso contra la figura del arbol, antes de que 0xA03F la devuelva a 0x68
+9a17 con las tres reliquias
+=9a1c vuelta_sigue
+=9a2c vuelta_dibuja Mueve los enemigos y las armas y lo dibuja todo. Aqui entra tambien Hundra hundiendose (0xA0A4)
+9a5f el dibujo de Hundra de esta vuelta
+9a6f el fondo de Hundra
+9a75 sin interrupciones: la pila va a estar en la tabla de lineas
+9a76 primero se quita a Hundra
+9a81 los tres enemigos salen juntos o no sale ninguno
+9a85 16 lineas de tres bytes
+9a8b el fondo del enemigo 1
+9a99 el del 2
+9aa6 el del 3
+=9ab0 dibuja_guarda Ya sin munecos, guarda el fondo de los sitios nuevos y corta los trozos de los viejos
+9ac5 el trozo del sitio viejo de Hundra, ya sin ella
+9aef el trozo viejo del enemigo 1
+9b0b el del 2
+9b27 el del 3
+=9b37 dibuja_munecos Dibuja a Hundra y a los enemigos y corta los trozos de los sitios nuevos
+9b40 el trozo nuevo de Hundra
+9b5e el enemigo 1
+9b67 y su trozo
+9b82 el 2
+9b85 y su trozo
+9ba0 el 3
+9ba3 y su trozo
+9bc1 y ahora, al VDP: los sitios viejos
+9be3 el trozo viejo del enemigo 1
+9bfe el del 2
+9c19 el del 3
+=9c2a dibuja_manda Los sitios nuevos
+9c34 el trozo nuevo de Hundra
+9c56 el del enemigo 1
+9c71 el del 2
+9c8c el del 3
+=9ca0 dibuja_sin_enemigos
+9ca1 sin enemigos se acaba antes: espera otro cuadro
+=9ca2 vuelta_final
+9cb8 no lo usa nadie: lo pisa la linea siguiente
+9cc0 lo de ahora pasa a ser lo de antes, para borrarlo en la proxima
+9d00 tocan a Hundra?
+9d22 se vuelve a armar sola al cabo de un rato
+=9d26 vuelta_golpe
+9d2f ha caido de muy alto
+; ------------------------------------------------------------------ las armas
+=9d32 mueve_armas
+#9d32 ===== LAS ARMAS =====
+#9d32 Dos huecos de once bytes, 0x9346 y 0x9351: +0 x, +1 y, +4 hacia donde va, +7 en el aire, +8 ha dado en algo.
+9d44 dio en algo en la vuelta anterior: fuera
+=9d4f arma1_izquierda
+9d65 ocho pixeles por vuelta
+=9d6d arma1_derecha
+=9d81 arma2
+=9d9e arma2_derecha
+9db4 ocho pixeles por vuelta
+=9dbc arma2_izquierda
+=9dd0 armas_chocan
+=9ddf dibujo_hundra HL = el dibujo de Hundra segun IX+7 y hacia donde mira
+9de6 los de mirar a la izquierda
+=9dec dibujo_derecha
+=9def dibujo_busca
+; ------------------------------------------------------------------ cambiar de habitacion
+=9dfc sale_arriba
+#9dfc ===== CAMBIAR DE HABITACION =====
+#9dfc Los dos mapas tienen 40 casillas de dos bytes por fila: arriba y abajo son 0x50 bytes; izquierda y derecha, dos.
+9e02 una fila menos
+9e26 la x de la vuelta pasada
+9e2c la pantalla de trabajo ya es la nueva: hay que guardar su fondo
+9e3e aparece abajo
+=9e45 sale_abajo
+9e4b una fila mas
+9e76 por si en la nueva hay plataforma: que salga debajo de ella
+9e85 IX+6 del enemigo 1, que A71F borra enseguida
+=9e8b abajo_izquierda
+=9e93 abajo_pinta
+9ea5 aparece arriba
+=9eac sale_izquierda
+9eb2 una columna menos
+9ed1 la plataforma, si la hay, saldra por la derecha
+9eee aparece en el borde derecho
+=9ef5 sale_derecha
+9efb una columna mas
+9f1a la plataforma saldra por la izquierda
+9f37 aparece en el borde izquierdo
+=9f3b borra_armas
+=9f43 apunta_casilla Guarda las dos ultimas casillas del mapa: hacen falta para volver a empezar tras morir
+; ------------------------------------------------------------------ suelo, techo y paredes
+=9f50 mira_suelo Que hay debajo de los pies
+#9f50 ===== SUELO, TECHO Y PAREDES =====
+#9f50 Todo se mira en el mapa de clases de 0xDB40, 32 casillas por fila: 0 aire, 1 mata, 2 suelo, 3 suelo y pared.
+9f58 0xFF: en el suelo
+9f5d subiendo no se posa
+=9f5e suelo_casilla
+9f61 40 lineas mas abajo, los pies
+9f6e y ocho pixeles a la derecha: una sola casilla
+9f7c pared: tambien es suelo
+9f81 suelo
+9f86 agua: muere
+9f97 a seis pixeles o menos por encima de la plataforma
+=9f9d suelo_posa Se posa
+9fa1 0xFF: en el suelo
+9faa justo encima de la casilla
+9fb5 veinte vueltas o mas cayendo a tope: se da el golpe
+=9fc1 suelo_plataforma Puede ser la plataforma: el enemigo 1, si es del tipo 0
+9fdd desde 15 pixeles antes
+9fe6 hasta 20 despues, con los pies en el medio
+9ff2 va montada: 0xA9A7 la lleva
+=9ffa suelo_nada
+9ffe ya estaba en el aire
+=9fff empieza_a_caer
+a003 la mitad del salto: empieza a caer desde parada
+=a00f mira_techo Si sube y da con la cabeza en una pared, empieza a caer
+a014 ya cae: no mira
+a026 el centro del cuerpo
+a037 la baja seis lineas
+=a03f mira_paredes Si delante hay pared en alguna de cinco casillas, vuelve a la x de antes
+a054 el lado hacia el que mira
+=a059 paredes_izquierda
+=a05b paredes_casilla
+a06c la casilla de abajo
+=a089 paredes_atras
+; ------------------------------------------------------------------ morir
+=a090 se_hunde Cae en el agua: baja recortada por la linea del agua hasta que desaparece
+#a090 ===== MORIR =====
+a090 el ruido de hundirse, por el canal C
+=a096 hundirse
+a09a solo se dibuja lo que queda por encima de la y 0x90
+a0b0 el paso del salto que llevaba, entre 1 y 5
+=a0bd hundirse_uno
+=a0bf hundirse_baja
+a0ca otra vez las cuarenta lineas
+a0d6 el racimo guardado paga esta muerte
+=a0dd pierde_vida
+=a0e0 mira_vidas
+a0e3 0xFF: no quedaban
+=a0e7 fin_partida Se acabaron las vidas: la habitacion entera cambia ocho veces de color y sale el letrero
+a0e9 los ocho colores con brillo, del ultimo al primero
+=a0ec fin_color
+a0f1 a la mitad alta: solo la tinta
+a0fc cinco cuadros mas
+=a0fe fin_espera
+a10c los dos primeros tercios, en blanco
+a117 "HAS FRACASADO EN TU MISION"
+a120 "HAS MUERTO"
+=a135 revive Vuelve a empezar la habitacion con la energia llena
+=a168 donde_revive Donde vuelve a salir. Hay cinco casos apuntados a mano; lo demas, por el lado por el que entro
+a168 la primera habitacion
+a175 fila 7, columna 22: el pozo del castillo
+a17e fila 6, columnas 8 a 11
+a187 solo mira el byte bajo de la resta
+a18d fila 7, columnas 13 a 18: el agua de debajo de los puentes
+a19f fila 5, columna 21: el foso de la entrada del castillo
+a1ab la casilla de antes: si es mayor, es que venia de la derecha
+a1b5 por la izquierda, en el aire y mirando a la derecha
+=a1da revive_derecha Por la derecha y mirando a la izquierda
+=a1ff revive_principio
+=a218 revive_pozo Del pozo sale a la habitacion de encima, por el lado del que venia
+a21b la penultima casilla
+a23d y se inventa las casillas anteriores
+=a24c revive_pozo_izquierda
+=a270 revive_pozo_sube
+a270 fila 6, columna 22
+=a281 revive_isla
+a282 la primera y la ultima, como los puentes
+a29e la tercera
+=a2a4 revive_isla_3
+=a2ad revive_agua Encima de la plataforma, que sale debajo
+a2c5 la primera de la fila
+=a2d1 revive_plataforma
+=a2e3 revive_plataforma_izquierda
+=a2ee revive_foso Del foso sale al puente de encima, fila 4, columna 21
+=a31b pon_vidas
+; ------------------------------------------------------------------ el final
+=a321 final Con las tres reliquias, junto a la figura del arbol: el final
+#a321 ===== EL FINAL =====
+a324 los efectos, para que suene el de coger algo
+a335 cien cuadros
+=a337 final_espera
+a33b y la musica
+a347 la habitacion de al lado, columna 33: los dos barcos
+a34e pantalla apagada mientras la monta
+a35c el letrero del final, que ocupa seis renglones
+a367 pantalla encendida
+a36f una tecla y al menu
+; ------------------------------------------------------------------ el golpe
+=a375 golpe Ha caido de muy alto: la pantalla tiembla, Hundra se queda a medio caer y pierde energia
+#a375 ===== CAER DE MUY ALTO =====
+a377 el ruido del golpe, por el canal C
+=a380 golpe_espera
+a386 los nombres, corridos una fila: todo sube ocho lineas
+=a394 golpe_sube
+a39e y la primera fila, en blanco
+a3a9 el dibujo de la fila que se ha quedado sin sitio
+=a3ae golpe_cuadros
+a3b2 cuatro cuadros despues, los nombres a su orden
+=a3c0 golpe_baja
+a3ca y el dibujo de esa fila, el bueno
+a3e0 sin dano si es invulnerable
+a3e9 la mitad de las vueltas que ha caido a tope
+=a3f3 fila_ultima La fila 15 de la habitacion
+=a3fd fila_penultima La fila 14 en el sitio de la 15
+=a404 manda_una_fila Manda al VDP una fila de casillas de la pantalla de trabajo: HL el dibujo y BC los colores
+a404 la fila 15
+=a410 una_fila_casilla
+=a412 una_fila_byte
+a421 los colores
+=a42c una_fila_color
+=a42e una_fila_linea
+; ------------------------------------------------------------------ la energia
+=a43a gasta_energia Quita un punto de energia por vuelta mientras quede dano por cobrar
+#a43a ===== LA ENERGIA =====
+a44a BIOS CHGSND: el altavoz de las teclas, un clic por punto
+a454 0x82: se ha vaciado
+a45e la casilla de la barra: fila 16, linea 3
+a465 el bit dentro de la casilla
+=a46b energia_bit
+a47e quita un pixel de la barra
+a488 en dos lineas seguidas
+a492 y el altavoz, a cero
+=a496 energia_cero Barra vacia: una vida menos y otra vez llena, sin moverse del sitio
+=a4a4 llena_barra Pinta la barra entera: 103 pixeles por dos lineas
+a4a4 fila 16, columna 16, linea 3
+=a4aa barra_casilla
+a4c6 la ultima, sin el pixel de la derecha
+=a4d0 colorea_habitacion Pone el mismo color E en las 16 filas y 28 columnas
+=a4d5 colorea_fila
+=a4dd colorea_byte
+; ------------------------------------------------------------------ choques de las armas
+=a4e8 arma_choca Mira si el arma IX da en un enemigo, en el decorado o en el borde
+#a4e8 ===== CONTRA QUE DAN LAS ARMAS =====
+a500 cualquier casilla que no sea aire
+a50d el borde de la derecha
+=a510 arma_acaba
+=a515 arma_borde_izquierdo
+=a520 clase_en Clase de la casilla en la que esta IX
+a52a el mapa de clases
+=a53c arma_enemigo Mira si el arma IX da en el enemigo IY
+a54a a los objetos no les hace nada
+a54f ya esta reventando
+a554 ni a la plataforma
+a55e menos de 16 pixeles a cada lado
+a569 y menos de 16 en vertical
+a571 el enemigo revienta
+a575 y el arma se acaba
+a57a IX+0x12 de los tres enemigos; nadie lo lee
+a583 el ruido de darle, por el canal A
+=a58a tira_arma Busca un hueco libre de los dos
+=a5a5 arma_sale
+a5be a la altura de la mano y en linea con las casillas
+=a5c9 arma_sale_derecha
+a5cc y por delante
+=a5e1 arma_apunta
+a5e7 +5, +6, +9 y +10: nadie los lee en esta version
+; ------------------------------------------------------------------ enemigos y objetos
+=a604 cae_objeto Un objeto recien salido cae hasta que toca algo
+#a604 ===== ENEMIGOS Y OBJETOS =====
+#a604 Tres huecos de 19 bytes: 0x9239, 0x924C y 0x925F. +0 x, +1 y, +2 y +3 las de antes, +4 y +5 el movimiento, +6 mira a la derecha,
+#a604 +8 el dibujo, +10 esta, +11 es un objeto, +12 el tipo, +13 su numero (1-3), +14 y +15 revienta, +16 y +17 aparece.
+a604 solo el hueco 1 puede llevar un objeto
+a622 con la tabla del salto, desde la mitad
+a633 ha tocado: vuelve a un paso de los de subir
+=a637 cae_objeto_sigue
+a63a el paso mas rapido es el 0x17
+=a642 cae_objeto_fin
+=a647 clases_lado Junta las clases de tres casillas en vertical, a B pixeles de la x de IX. Z si todo es aire
+=a66a clases_arriba Lo mismo con tres casillas en horizontal, por encima
+=a674 clases_abajo Y por debajo
+=a67b clases_fila
+=a695 mueve_enemigo Salta a la rutina de su tipo
+a69e los objetos no van por aqui
+a6a6 la tabla de rutinas
+=a6af dibujo_enemigo Pone en IX+8 el dibujo que toca
+a6b8 reventando
+a6bf apareciendo
+a6c9 los de mirar a la izquierda
+=a6cf enemigo_derecha
+=a6d2 enemigo_dibujo
+a6d5 ocho bytes por tipo: cuatro dibujos
+a6e1 el dibujo sale de la x: ya viene corrido 0, 2, 4 o 6 pixeles
+=a6f1 limpia_enemigos
+=a70b limpia_enemigo Deja de reventar, de aparecer y de estar
+=a71f borra_enemigos Pone a cero los tres huecos y les da su numero
+a725 tres veces 19 menos tres
+=a749 pone_enemigos Pone los enemigos de la habitacion
+=a76c pone_enemigo
+a774 el hueco lo tiene un objeto
+a776 el bit 7: aqui hay enemigos
+=a799 sin_enemigo
+a79a busca un sitio al azar igual, aunque no salga nada
+=a7b4 elige_enemigo Los bits 4 y 5 dicen que clase de enemigos hay; el tipo, al azar
+a7ba 1: los del agua
+a7bf 2
+a7c4 3: tipo 9 o 3
+=a7d1 elige_3
+=a7d8 elige_0
+a7d8 0: tipo 2, 5, 7 u 8
+=a7f0 elige_2
+=a7f4 enemigo_al_azar Velocidad al azar en los dos ejes: -6, -2, 2 o 6
+a7f4 el registro R hace de dado
+a809 mira hacia donde va
+=a814 elige_5
+=a81b elige_7
+=a81f enemigo_onda Los que van y vienen: a la derecha, a dos pixeles por vuelta y en un punto cualquiera de la onda
+=a831 enemigo_agua El hueco 1 es la plataforma y los otros dos, los que saltan del agua
+a838 tipo 1
+a83c desde debajo del agua
+a849 en una x que sale del contador de vueltas
+a851 y hacia un lado al azar
+a85b cada uno en un punto del salto
+=a865 enemigo_plataforma Tipo 0
+a869 donde la dejo la habitacion de al lado
+=a881 elige_6
+=a88e elige_4
+=a895 sitio_al_azar Busca un sitio en el que no haya nada, tirando de R hasta que lo encuentra
+a89d x: 0x40, 0x50... 0xB0
+a89f y el numero del enemigo, para que no salgan juntos
+a8ac y: 0x28, 0x30... 0x60
+a8bb hay algo: otro sitio
+=a8c3 clases_9 Junta las clases de 3 x 3 casillas
+a8e1 la fila siguiente
+=a8f1 pone_objeto Pone el objeto de la habitacion, si lo hay
+a900 el bit 3: hay objeto
+a906 la x, en los cuatro bits altos
+a90a la y, en los bajos, por ocho
+a924 en el aire: cae hasta el suelo
+=a945 pone_objeto_fin
+=a94a dibujo_objeto HL = el dibujo del objeto de los bits 0-2
+a951 96 bytes cada uno
+=a954 dibujo_objeto_busca
+=a95a devuelve_objetos Al empezar una partida, los objetos cogidos en la anterior vuelven a su casilla
+a95d sitio para veinte
+=a95f devuelve_objeto
+a96b la lista, vacia
+=a979 reaparece Otro enemigo en el mismo sitio, o donde le toque a su tipo
+a97f la posicion vieja, a salvo
+; ------------------------------------------------------------------ como se mueven
+=a98b mueve_plataforma Tipo 0: la plataforma va y viene
+#a98b ===== COMO SE MUEVE CADA TIPO =====
+a990 en el borde izquierdo, a la derecha
+a998 y al reves
+a9a4 para la habitacion siguiente
+a9ac y se mueve con ella
+=a9b6 plataforma_derecha
+=a9bf plataforma_izquierda
+=a9c8 mueve_pez Tipo 1: salta del agua en arco, con la misma tabla que el salto de Hundra
+a9ce un paso cada dos vueltas
+a9e0 dos pixeles hacia su lado: 0 o 1 pasa a -2 o 2
+a9f3 otra vez en el agua: vuelve a empezar en otro sitio
+=aa06 persigue Va hacia Hundra, acelerando poco a poco
+aa09 la velocidad va en cuartos de pixel
+aa23 cada uno con su velocidad maxima: (numero + 1) x 4
+=aa35 persigue_y
+=aa41 persigue_izquierda
+aa44 hacia la izquierda y hacia arriba, -12 para todos
+=aa50 persigue_derecha
+=aa5e persigue_arriba
+=aa6d persigue_abajo
+=aa78 persigue_bordes
+aa92 cuatro pixeles a la izquierda
+aa9a y por la derecha
+=aaa2 persigue_choca
+=aaba rebota_izquierda
+=aac1 rebota_derecha
+=aac8 vuelve_x
+=aacf mueve_mixto Tipos 2, 3, 4, 5, 6 y 9: el primero de los tres va y viene; los otros dos persiguen
+=aada mueve_4
+=aadd mueve_5
+=aae0 mueve_6
+=aae3 mueve_7
+=aae6 mueve_9
+=aae9 va_y_viene Tipos 7 y 8, y el primero de los demas: en linea recta y haciendo ondas
+aaee 32 pasos de onda
+ab0d la onda da la vuelta
+=ab11 va_y_viene_choca
+ab16 a los lados, media vuelta
+ab24 arriba y abajo, solo no pasa
+=ab43 vuelve_y
+=ab4a media_vuelta
+; ------------------------------------------------------------------ tocar a hundra
+=ab64 toca_hundra Mira si el enemigo o el objeto IX toca a Hundra
+#ab64 ===== TOCAR A HUNDRA =====
+ab74 menos de ocho pixeles a cada lado
+ab7f y en vertical, de ocho por encima a 36 por debajo de su cabeza
+ab92 la plataforma no hace dano
+ab97 reventando no hace dano
+ab9c ni apareciendo
+aba1 ni si es invulnerable
+abaa un punto mas por cobrar en cada vuelta que la toque
+=abaf coge Que objeto es
+abb3 los bits 0-2
+=abc3 coge_calavera Objeto 0: 255 vueltas sin que le hagan dano
+=abcb coge_energia Objeto 1, el corazon con alas: la barra llena
+=abd6 coge_hacha Objeto 2: 255 vueltas sin poder tirar
+=abde coge_racimo Objeto 3: la proxima vez que se hunda no pierde vida
+=abe8 coge_llave_2 Objeto 4: abre la segunda puerta, pero solo si la primera ya esta abierta
+abed si no, no se coge
+abf0 la pieza de la habitacion 6,30 deja de ser pared
+=abf3 coge_llave_1 Objeto 5: abre la primera puerta
+abf5 la pieza de la habitacion 6,6 deja de ser pared
+=abfb coge_reliquia Objeto 6: una de las tres reliquias
+ac02 y se enciende en el panel
+=ac09 coge_corazon_roto Objeto 7: cincuenta puntos de dano, y no se quita
+=ac16 coge_quita Lo quita del mapa y lo apunta para la partida siguiente
+ac2a el bit 3: ya no hay objeto
+ac30 y revienta como un enemigo: detras sale un enemigo de verdad
+=ac38 coge_ruido El ruido de coger, por el canal B
+=ac3f revienta Seis dibujos, dos vueltas cada uno
+ac66 doce vueltas y se acabo
+ac75 sale otro en su sitio
+ac7f los que saltan del agua no hacen humo al aparecer
+ac89 el ruido de aparecer, por el canal A
+=ac90 aparece Otras doce vueltas: el humo del que sale otro
+; ------------------------------------------------------------------ el panel en marcha
+=acc2 parpadea_escudo Mientras es invulnerable, la calavera del panel cambia de color en cada vuelta
+=acd8 escudo_b
+=acde apaga_escudo
+=ace5 pinta_escudo
+ace5 fila 21, columna 21
+=ace8 colorea_3x3 Pone nueve atributos (HL) en un cuadro de 3 x 3 casillas de la tabla de colores (DE)
+=aceb colorea_3x3_fila
+=acf3 colorea_3x3_casilla
+=acfa colorea_3x3_linea
+acfc la espera que pide el VDP
+=ad0d pinta_reliquia La reliquia A (1-3) del panel: con acarreo, con sus colores; sin el, en azul
+=ad16 reliquia_color
+=ad19 reliquia_donde
+ad1a el numero por 32: cuatro casillas mas alla cada una
+ad20 fila 18, columna 17
+=ad25 gesto El gesto de tirar: ocho dibujos, y en cada uno intenta soltar un arma
+ad2e en el suelo hay otros ocho dibujos
+=ad40 gesto_fin
+ad43 el ultimo
+ad54 si la tecla sigue apretada, habra que soltarla
+=ad5e gesto_fin_mando
+ad60 BIOS GTTRIG
+=ad6b gesto_suelo
+ad6e los dibujos del suelo, ocho mas alla
+ad7d tirando no se mueve del sitio
+=ad8c dibujo_arma Apunta en IX+5 un dibujo segun la x. Nadie lo lee: el arma la pinta 0x8E7A con los sprites

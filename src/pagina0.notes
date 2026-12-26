@@ -1,0 +1,46 @@
+# Generado por tools/notas.py a partir de src/notas/pagina0*.txt
+B 0x3200 ===== LOS MAPAS Y LOS TEXTOS DEL MENU =====
+B 0x3200 El fichero h5 de la cinta. monta0 (h6) lo mete en una copia de la BIOS, encima de las rutinas de 0x3200-0x38A3, y pone la copia
+B 0x3200 en la RAM de la pagina 0. El juego no llama a nada de lo que habia ahi.
+D 0x3200 0x326e piezas Donde empieza cada una de las 55 piezas, menos 0x6003: 0x95AC lo suma al arrancar
+F 0x3200 w8
+D 0x326e 0x34ee mapa El mapa: 8 filas de 40 casillas. Cada una es la direccion de su habitacion menos 0x32; 0, no hay nada
+F 0x326e w10
+D 0x34ee 0x376e mapa_cosas Que hay en cada casilla. Primer byte: enemigos (bit 7), clase de enemigos (bits 4-5), objeto (bit 3) y cual (0-2). Segundo: donde esta el objeto, x en los cuatro bits altos e y / 8 en los bajos
+F 0x34ee 20
+D 0x376e 0x3778 txt_teclado El color y las letras; la ultima, con el bit 7 puesto. "1-TECLADO"
+F 0x376e 32
+D 0x3778 0x3783 txt_joystick "2-JOYSTICK"
+F 0x3778 32
+D 0x3783 0x378d txt_definir "3-DEFINIR"
+F 0x3783 32
+D 0x378d 0x3795 txt_jugar "0-JUGAR"
+F 0x378d 32
+D 0x3795 0x37ae txt_programa "Programa: Ricardo Puerto"
+F 0x3795 32
+D 0x37ae 0x37c3 txt_graficos "Graficos: Raul Lopez"
+F 0x37ae 32
+D 0x37c3 0x37d8 txt_zeus "(copyright) Zeus Software 1988"
+F 0x37c3 32
+D 0x37d8 0x37ed txt_dinamic "(copyright) Dinamic Soft. 1988"
+F 0x37d8 32
+D 0x37ed 0x37ef txt_flecha La flecha, el codigo 33
+F 0x37ed 32
+D 0x37ef 0x3802 txt_izquierda "Izquierda"
+F 0x37ef 32
+D 0x3802 0x3815 txt_derecha "Derecha"
+F 0x3802 32
+D 0x3815 0x3828 txt_salto "Salto"
+F 0x3815 32
+D 0x3828 0x383b txt_disparo "Disparo"
+F 0x3828 32
+D 0x383b 0x384e txt_pausa "Pausa/Reinicio"
+F 0x383b 32
+D 0x384e 0x3861 txt_musica "Musica/Sonidos"
+F 0x384e 32
+D 0x3861 0x3881 degradados Los cuatro colores de las letras, uno por linea: 1 cian, 2 rojo, 3 verde y 4 blanco
+F 0x3861 8
+D 0x3881 0x3891 franjas Los colores de las franjas del menu; 0x852F los hace correr
+F 0x3881 16
+D 0x3891 0x38a4 relleno_3891 Ceros. 0x8536 llega a tocar el primero
+F 0x3891 16

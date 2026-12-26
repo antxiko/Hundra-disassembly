@@ -1,0 +1,22 @@
+0x8383  # el USR(0) del cargador en BASIC; despues, la rutina de interrupcion: la tabla de IM 2 (0xF200) son 257 bytes 0x83 y su salto (0x8384) se cambia en marcha
+0x8506  # gancho de interrupcion del menu: 0x858D y 0x85D7 lo ponen en 0x8384
+0x8939  # gancho de interrupcion de los efectos: 0x95EA y 0x9888 lo ponen en 0x8384
+0x9481  # gancho de interrupcion de la musica: 0x9587 y 0x98A4 lo ponen en 0x8384
+0xA98B  # tabla 0x9312, enemigo 0
+0xA9C8  # tabla 0x9312, enemigo 1
+0xAA06  # tabla 0x9312, enemigo 2
+0xAACF  # tabla 0x9312, enemigo 3
+0xAADA  # tabla 0x9312, enemigo 4
+0xAADD  # tabla 0x9312, enemigo 5
+0xAAE0  # tabla 0x9312, enemigo 6
+0xAAE3  # tabla 0x9312, enemigo 7
+0xAAE9  # tabla 0x9312, enemigo 8
+0xAAE6  # tabla 0x9312, enemigo 9
+0xABC3  # tabla 0x937C, objeto 0
+0xABCB  # tabla 0x937C, objeto 1
+0xABD6  # tabla 0x937C, objeto 2
+0xABDE  # tabla 0x937C, objeto 3
+0xABE8  # tabla 0x937C, objeto 4
+0xABF3  # tabla 0x937C, objeto 5
+0xABFB  # tabla 0x937C, objeto 6
+0xAC09  # tabla 0x937C, objeto 7

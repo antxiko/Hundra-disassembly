@@ -1,0 +1,112 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200d0000006d616b655453582076302e3762",
+   "info": "META TSX.RIPPER = makeTSX v0.7b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200900000052554e224341533a22",
+   "info": "META TSX.LOAD = RUN\"CAS:\""
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020202f00000048756e647261202831393838292844696e616d696329284553295b215d5b52554e274341532d275d5b76302e37625d",
+   "info": "META TOSEC.NAME = Hundra (1988)(Dinamic)(ES)[!][RUN'CAS-'][v0.7b]"
+  },
+  {
+   "id": 50,
+   "head": "370009000648756e647261010744696e616d6963020744696e616d696303043139383804026573050467616d6506012d07046e6f6e6508012d",
+   "info": "ARCHIVE 0x00=Hundra | 0x01=Dinamic | 0x02=Dinamic | 0x03=1988 | 0x04=es | 0x05=game | 0x06=- | 0x07=none | 0x08=-"
+  },
+  {
+   "id": 75,
+   "head": "d404d902fe77b205d9022454",
+   "info": "KCS  pause=1236ms pilot=30718x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block04.raw"
+  },
+  {
+   "id": 75,
+   "head": "7003d902ff1db205d9022454",
+   "info": "KCS  pause=880ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block05.raw"
+  },
+  {
+   "id": 75,
+   "head": "7304d902ff77b205d9022454",
+   "info": "KCS  pause=1139ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block06.raw"
+  },
+  {
+   "id": 75,
+   "head": "3a03d902fb1db205d9022454",
+   "info": "KCS  pause=826ms pilot=7675x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block07.raw"
+  },
+  {
+   "id": 75,
+   "head": "7104d902fe77b205d9022454",
+   "info": "KCS  pause=1137ms pilot=30718x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block08.raw"
+  },
+  {
+   "id": 75,
+   "head": "4705d902ff1db205d9022454",
+   "info": "KCS  pause=1351ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block09.raw"
+  },
+  {
+   "id": 75,
+   "head": "7404d902ff77b205d9022454",
+   "info": "KCS  pause=1140ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block10.raw"
+  },
+  {
+   "id": 75,
+   "head": "4d05d902fc1db205d9022454",
+   "info": "KCS  pause=1357ms pilot=7676x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block11.raw"
+  },
+  {
+   "id": 75,
+   "head": "7304d902fe77b205d9022454",
+   "info": "KCS  pause=1139ms pilot=30718x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block12.raw"
+  },
+  {
+   "id": 75,
+   "head": "3703d902fe1db205d9022454",
+   "info": "KCS  pause=823ms pilot=7678x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block13.raw"
+  },
+  {
+   "id": 75,
+   "head": "7404d902ff77b205d9022454",
+   "info": "KCS  pause=1140ms pilot=30719x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block14.raw"
+  },
+  {
+   "id": 75,
+   "head": "bc0cd902f81db205d9022454",
+   "info": "KCS  pause=3260ms pilot=7672x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block15.raw"
+  },
+  {
+   "id": 75,
+   "head": "6902d902fe77b205d9022454",
+   "info": "KCS  pause=617ms pilot=30718x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block16.raw"
+  },
+  {
+   "id": 75,
+   "head": "0000d902ff1db205d9022454",
+   "info": "KCS  pause=0ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "block17.raw"
+  }
+ ]
+}

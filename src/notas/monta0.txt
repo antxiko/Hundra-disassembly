@@ -1,0 +1,100 @@
+=d470 monta0 Arranque del fichero h6: pone la BIOS en la RAM de la pagina 0, con el fichero h5 dentro
+#d470 ===== UNA COPIA DE LA BIOS, CON LOS DATOS DENTRO =====
+#d470 El fichero h6 de la cinta, que se ejecuta nada mas cargarse. Copia los 16 K de la BIOS a 0x9470, pone encima, en 0x3200, el fichero h5
+#d470 (los mapas y los textos) y lleva el resultado a la RAM de la pagina 0. El juego la deja puesta y sigue llamando a la BIOS como si nada.
+d471 la BIOS de la ROM
+d47c el fichero h5
+d47f 0x9470 + 0x3200
+d487 la ranura de la pagina 0
+d48f y la de la pagina 1
+d497 busca RAM para la pagina 0
+d49e donde la ha encontrado
+d4a4 y para la 1: para que la copia no se corte
+d4af las ranuras de antes, para que el BASIC siga cargando
+=d4c3 baja_bios
+=d4cf ranura_de A = la ranura que hay puesta en la pagina B, con la forma que pide la BIOS
+d4cf el registro de ranuras del PPI
+=d4d3 ranura_corre
+=d4da ranura_mira
+d4df EXPTBL: esta ampliada?
+d4e9 cuatro mas alla, SLTTBL: que parte tiene puesta
+=d4ef parte_corre
+=d4f6 parte_mira
+=d4fc busca_ram Prueba las cuatro ranuras, de la 3 a la 0
+=d4fe busca_ranura
+d504 EXPTBL
+d51e Z: es RAM, y se queda puesta
+=d51f busca_otra
+=d52a busca_ampliada
+=d52b busca_parte
+d532 el bit 7: ranura ampliada
+=d555 prueba_ram Copia los 16 bytes de 0xD4FC al principio de la pagina y mira si se quedan. Z si es RAM
+d55b en la pagina 1 pisa los 16 primeros bytes de lo que bajo h4: el primer dibujo de Hundra
+=d569 prueba_byte
+d56b no es RAM
+=d574 pon_ranura La ENASLT de la BIOS, copiada: aqui la BIOS cambia de sitio
+d577 ranura ampliada: primero la parte
+d57a el registro de ranuras del PPI
+=d581 pon_ampliada
+d58b SLTTBL
+=d594 saca_mascaras C, los bits que se quedan; B, los nuevos
+d596 los dos bits altos de la direccion: la pagina
+=d59e mascara_pagina
+d5a9 la ranura repetida en las cuatro paginas
+=d5af mascara_ranura
+d5b7 el signo: el bit 7 es ranura ampliada
+=d5b9 pon_parte Escribe la parte en 0xFFFF, con esa ranura puesta un momento en la pagina 3
+d5ca la parte, bits 2 y 3
+=d5d1 parte_repite
+d5dc el registro se lee al reves
+d5e6 la pagina 3, como estaba
+:d571 d574 variables 1 La pagina, la ranura y la parte que se estan probando
+:d5ed d5ee resto 1 Un byte suelto detras de la ultima rutina
+d477 16 K
+d482 1700 bytes
+d48c para volver
+d494 para volver
+d4a1 la de la pagina 0
+d4ac de 0x9470 a su sitio
+d4b5 la pagina 0
+d4be y la 1
+d4d1 uno mas: el bucle resta antes de mirar
+d4d6 dos bits por pagina
+d4e4 el bit 7 de EXPTBL
+d4e7 0x80 + ranura, o la ranura sola
+d4ee la pagina, otra vez
+d4f2 dos bits por pagina
+d4f8 la parte, a los bits 2 y 3
+d501 la ranura
+d50f la direccion: la pagina y ceros
+d515 la ultima que se ha puesto
+d518 con la copia propia de ENASLT
+d51b Z si es RAM
+d522 la ranura siguiente hacia abajo
+d526 no ha encontrado RAM: queda 0xFF
+d52b la parte, de 0 a 3
+d530 a los bits 2 y 3
+d535 y la ranura
+d541 la ultima que se ha puesto
+d547 Z si es RAM
+d54f la ultima parte
+d561 el origen y el destino, para comparar
+d563 escribe
+d567 los dieciseis
+d56a se ha quedado?
+d57c los bits que se quedan
+d57d y los nuevos
+d588 lo que tenia el registro, menos esa pagina
+d591 y ahora la ranura, con el bit 7 quitado
+d599 0 a 3
+d59c dos unos arriba, que el bucle lleva a la pagina
+d5a5 al reves: lo que no es de la pagina
+d5ab una vuelta mas que la ranura
+d5af 0x00, 0x55, 0xAA o 0xFF
+d5b4 solo los bits de esa pagina
+d5ba la ranura, a los bits de la pagina 3
+d5c1 se guarda lo que habia
+d5c7 esa ranura en la pagina 3 un momento
+d5d1 la parte repetida en las cuatro paginas
+d5d7 solo los bits de esa pagina
+d5e3 escribe la parte

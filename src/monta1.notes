@@ -1,0 +1,63 @@
+# Generado por tools/notas.py a partir de src/notas/monta1*.txt
+L 0xcca0 monta1 Arranque del fichero h4: baja a la RAM de la pagina 1 lo que se ha cargado en 0x8CA0
+B 0xcca0 ===== BAJA LOS DATOS A LA PAGINA 1 =====
+B 0xcca0 El fichero h4 de la cinta, que se ejecuta nada mas cargarse. Busca RAM en la pagina 1 y copia alli el fichero h3, que esta en 0x8CA0.
+B 0xcca0 Luego deja puesta otra vez la ranura de antes: el BASIC tiene que seguir leyendo la cinta.
+C 0xcca1 la pagina 1
+C 0xcca6 la ranura del BASIC, para volver
+C 0xcca9 0x4000, el byte alto
+C 0xccb7 la ranura del BASIC
+C 0xccba BIOS ENASLT
+L 0xccbf baja_datos
+C 0xccbf 0x64 bytes antes de los datos y del destino: los 100 primeros caen en la ROM de la pagina 0 y se pierden
+C 0xccc5 un banco entero, mas de lo que ocupan
+L 0xcccb ranura_de A = la ranura que hay puesta en la pagina B, con la forma que pide la BIOS
+C 0xcccb el registro de ranuras del PPI
+L 0xcccf ranura_corre
+L 0xccd6 ranura_mira
+C 0xccdb EXPTBL: esta ampliada?
+C 0xcce5 cuatro mas alla, SLTTBL: que parte tiene puesta
+L 0xcceb parte_corre
+L 0xccf2 parte_mira
+L 0xccf8 busca_ram Prueba las cuatro ranuras, de la 3 a la 0
+L 0xccfa busca_ranura
+C 0xcd00 EXPTBL
+C 0xcd14 BIOS ENASLT
+C 0xcd1a Z: es RAM, y se queda puesta
+L 0xcd1b busca_otra
+L 0xcd26 busca_ampliada
+L 0xcd27 busca_parte
+C 0xcd2e el bit 7: ranura ampliada
+C 0xcd40 BIOS ENASLT
+L 0xcd51 prueba_ram Copia los 16 bytes de 0xCCF8 al principio de la pagina y mira si se quedan. Z si es RAM
+C 0xcd57 sirven cualesquiera: los de la propia busqueda
+L 0xcd65 prueba_byte
+C 0xcd67 no es RAM
+D 0xcd6d 0xcd70 variables La pagina, la ranura y la parte que se estan probando
+F 0xcd6d 1
+C 0xcca0 sin interrupciones mientras se cambian ranuras
+C 0xccab los que prueban la pagina la leen de aqui
+C 0xccc2 0x64 bytes por debajo de 0x4000
+C 0xcccd uno mas: el bucle resta antes de mirar
+C 0xccd2 dos bits por pagina
+C 0xcce0 el bit 7 de EXPTBL
+C 0xcce3 0x80 + ranura, o la ranura sola
+C 0xccea la pagina, otra vez
+C 0xccee dos bits por pagina
+C 0xccf4 la parte, a los bits 2 y 3
+C 0xccfd la ranura
+C 0xcd0b la direccion: la pagina y ceros
+C 0xcd11 la ultima que se ha puesto
+C 0xcd17 Z si es RAM
+C 0xcd1e la ranura siguiente hacia abajo
+C 0xcd22 no ha encontrado RAM: queda 0xFF
+C 0xcd27 la parte, de 0 a 3
+C 0xcd2c a los bits 2 y 3
+C 0xcd31 y la ranura
+C 0xcd3d la ultima que se ha puesto
+C 0xcd43 Z si es RAM
+C 0xcd4b la ultima parte
+C 0xcd5d el origen y el destino, para comparar
+C 0xcd5f escribe
+C 0xcd63 los dieciseis
+C 0xcd66 se ha quedado?

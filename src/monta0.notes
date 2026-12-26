@@ -1,0 +1,103 @@
+# Generado por tools/notas.py a partir de src/notas/monta0*.txt
+L 0xd470 monta0 Arranque del fichero h6: pone la BIOS en la RAM de la pagina 0, con el fichero h5 dentro
+B 0xd470 ===== UNA COPIA DE LA BIOS, CON LOS DATOS DENTRO =====
+B 0xd470 El fichero h6 de la cinta, que se ejecuta nada mas cargarse. Copia los 16 K de la BIOS a 0x9470, pone encima, en 0x3200, el fichero h5
+B 0xd470 (los mapas y los textos) y lleva el resultado a la RAM de la pagina 0. El juego la deja puesta y sigue llamando a la BIOS como si nada.
+C 0xd471 la BIOS de la ROM
+C 0xd47c el fichero h5
+C 0xd47f 0x9470 + 0x3200
+C 0xd487 la ranura de la pagina 0
+C 0xd48f y la de la pagina 1
+C 0xd497 busca RAM para la pagina 0
+C 0xd49e donde la ha encontrado
+C 0xd4a4 y para la 1: para que la copia no se corte
+C 0xd4af las ranuras de antes, para que el BASIC siga cargando
+L 0xd4c3 baja_bios
+L 0xd4cf ranura_de A = la ranura que hay puesta en la pagina B, con la forma que pide la BIOS
+C 0xd4cf el registro de ranuras del PPI
+L 0xd4d3 ranura_corre
+L 0xd4da ranura_mira
+C 0xd4df EXPTBL: esta ampliada?
+C 0xd4e9 cuatro mas alla, SLTTBL: que parte tiene puesta
+L 0xd4ef parte_corre
+L 0xd4f6 parte_mira
+L 0xd4fc busca_ram Prueba las cuatro ranuras, de la 3 a la 0
+L 0xd4fe busca_ranura
+C 0xd504 EXPTBL
+C 0xd51e Z: es RAM, y se queda puesta
+L 0xd51f busca_otra
+L 0xd52a busca_ampliada
+L 0xd52b busca_parte
+C 0xd532 el bit 7: ranura ampliada
+L 0xd555 prueba_ram Copia los 16 bytes de 0xD4FC al principio de la pagina y mira si se quedan. Z si es RAM
+C 0xd55b en la pagina 1 pisa los 16 primeros bytes de lo que bajo h4: el primer dibujo de Hundra
+L 0xd569 prueba_byte
+C 0xd56b no es RAM
+L 0xd574 pon_ranura La ENASLT de la BIOS, copiada: aqui la BIOS cambia de sitio
+C 0xd577 ranura ampliada: primero la parte
+C 0xd57a el registro de ranuras del PPI
+L 0xd581 pon_ampliada
+C 0xd58b SLTTBL
+L 0xd594 saca_mascaras C, los bits que se quedan; B, los nuevos
+C 0xd596 los dos bits altos de la direccion: la pagina
+L 0xd59e mascara_pagina
+C 0xd5a9 la ranura repetida en las cuatro paginas
+L 0xd5af mascara_ranura
+C 0xd5b7 el signo: el bit 7 es ranura ampliada
+L 0xd5b9 pon_parte Escribe la parte en 0xFFFF, con esa ranura puesta un momento en la pagina 3
+C 0xd5ca la parte, bits 2 y 3
+L 0xd5d1 parte_repite
+C 0xd5dc el registro se lee al reves
+C 0xd5e6 la pagina 3, como estaba
+D 0xd571 0xd574 variables La pagina, la ranura y la parte que se estan probando
+F 0xd571 1
+D 0xd5ed 0xd5ee resto Un byte suelto detras de la ultima rutina
+F 0xd5ed 1
+C 0xd477 16 K
+C 0xd482 1700 bytes
+C 0xd48c para volver
+C 0xd494 para volver
+C 0xd4a1 la de la pagina 0
+C 0xd4ac de 0x9470 a su sitio
+C 0xd4b5 la pagina 0
+C 0xd4be y la 1
+C 0xd4d1 uno mas: el bucle resta antes de mirar
+C 0xd4d6 dos bits por pagina
+C 0xd4e4 el bit 7 de EXPTBL
+C 0xd4e7 0x80 + ranura, o la ranura sola
+C 0xd4ee la pagina, otra vez
+C 0xd4f2 dos bits por pagina
+C 0xd4f8 la parte, a los bits 2 y 3
+C 0xd501 la ranura
+C 0xd50f la direccion: la pagina y ceros
+C 0xd515 la ultima que se ha puesto
+C 0xd518 con la copia propia de ENASLT
+C 0xd51b Z si es RAM
+C 0xd522 la ranura siguiente hacia abajo
+C 0xd526 no ha encontrado RAM: queda 0xFF
+C 0xd52b la parte, de 0 a 3
+C 0xd530 a los bits 2 y 3
+C 0xd535 y la ranura
+C 0xd541 la ultima que se ha puesto
+C 0xd547 Z si es RAM
+C 0xd54f la ultima parte
+C 0xd561 el origen y el destino, para comparar
+C 0xd563 escribe
+C 0xd567 los dieciseis
+C 0xd56a se ha quedado?
+C 0xd57c los bits que se quedan
+C 0xd57d y los nuevos
+C 0xd588 lo que tenia el registro, menos esa pagina
+C 0xd591 y ahora la ranura, con el bit 7 quitado
+C 0xd599 0 a 3
+C 0xd59c dos unos arriba, que el bucle lleva a la pagina
+C 0xd5a5 al reves: lo que no es de la pagina
+C 0xd5ab una vuelta mas que la ranura
+C 0xd5af 0x00, 0x55, 0xAA o 0xFF
+C 0xd5b4 solo los bits de esa pagina
+C 0xd5ba la ranura, a los bits de la pagina 3
+C 0xd5c1 se guarda lo que habia
+C 0xd5c7 esa ranura en la pagina 3 un momento
+C 0xd5d1 la parte repetida en las cuatro paginas
+C 0xd5d7 solo los bits de esa pagina
+C 0xd5e3 escribe la parte

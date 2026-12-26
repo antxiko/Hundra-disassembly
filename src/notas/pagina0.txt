@@ -1,0 +1,25 @@
+; el fichero h5
+#3200 ===== LOS MAPAS Y LOS TEXTOS DEL MENU =====
+#3200 El fichero h5 de la cinta. monta0 (h6) lo mete en una copia de la BIOS, encima de las rutinas de 0x3200-0x38A3, y pone la copia
+#3200 en la RAM de la pagina 0. El juego no llama a nada de lo que habia ahi.
+:3200 326e piezas w8 Donde empieza cada una de las 55 piezas, menos 0x6003: 0x95AC lo suma al arrancar
+:326e 34ee mapa w10 El mapa: 8 filas de 40 casillas. Cada una es la direccion de su habitacion menos 0x32; 0, no hay nada
+:34ee 376e mapa_cosas 20 Que hay en cada casilla. Primer byte: enemigos (bit 7), clase de enemigos (bits 4-5), objeto (bit 3) y cual (0-2). Segundo: donde esta el objeto, x en los cuatro bits altos e y / 8 en los bajos
+:376e 3778 txt_teclado 32 El color y las letras; la ultima, con el bit 7 puesto. "1-TECLADO"
+:3778 3783 txt_joystick 32 "2-JOYSTICK"
+:3783 378d txt_definir 32 "3-DEFINIR"
+:378d 3795 txt_jugar 32 "0-JUGAR"
+:3795 37ae txt_programa 32 "Programa: Ricardo Puerto"
+:37ae 37c3 txt_graficos 32 "Graficos: Raul Lopez"
+:37c3 37d8 txt_zeus 32 "(copyright) Zeus Software 1988"
+:37d8 37ed txt_dinamic 32 "(copyright) Dinamic Soft. 1988"
+:37ed 37ef txt_flecha 32 La flecha, el codigo 33
+:37ef 3802 txt_izquierda 32 "Izquierda"
+:3802 3815 txt_derecha 32 "Derecha"
+:3815 3828 txt_salto 32 "Salto"
+:3828 383b txt_disparo 32 "Disparo"
+:383b 384e txt_pausa 32 "Pausa/Reinicio"
+:384e 3861 txt_musica 32 "Musica/Sonidos"
+:3861 3881 degradados 8 Los cuatro colores de las letras, uno por linea: 1 cian, 2 rojo, 3 verde y 4 blanco
+:3881 3891 franjas 16 Los colores de las franjas del menu; 0x852F los hace correr
+:3891 38a4 relleno_3891 16 Ceros. 0x8536 llega a tocar el primero
